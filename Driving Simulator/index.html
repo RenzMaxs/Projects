@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="site-kind" content="gaming"><meta name="page-type" content="software">
+<meta name="theme-color" content="#19181c">
+<title>Demon 170 • Open-road driving simulator</title>
+<meta name="description" content="Drive a Dodge Challenger SRT Demon 170 through red rock country and time your quarter mile.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="game.js"></script>
+</head>
+<body>
+<main>
+<canvas aria-label="Chase camera on the desert highway"></canvas>
+<section data-enter>
+<header><div><small>Dodge Challenger SRT</small><h1>Demon <em>170</em></h1></div></header>
+<nav>
+<button id="sound" title="Mute (M)" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="reset" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/></svg></button>
+<button id="pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path class="on" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="off" d="M6 3l15 9-15 9z"/></svg></button>
+</nav>
+<div class="stats">
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4"/></svg>0–60 mph<b id="sixty">--.--</b><span>s</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 22V4c5-5 11 4 17 0v11c-6 4-12-5-17 0"/><path fill="currentColor" stroke="none" d="M4 4l6-1v5H4zm6 4 6 2v5l-6-2zm6-3h5v5h-5z"/></svg>¼ mile<b id="quarter">--.--</b><span>s</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 21 8 3m13 18L16 3m-4 1v2m0 4v3m0 4v4"/></svg>Distance<b id="distance">0.00</b><span>mi</span></div>
+</div>
+<div class="dial"><svg id="tach" viewBox="-120 -120 240 240"></svg><div class="read"><small>RPM × 1000</small><strong id="speed">0</strong><small>MPH</small><b id="gear">1</b></div></div>
+<div id="hint">Hold <kbd>W</kbd> or <kbd>↑</kbd> to accelerate</div>
+<div id="warning"></div>
+<div id="touch"><button data-drive="a" aria-label="Steer left">‹</button><button data-drive="d" aria-label="Steer right">›</button><button data-drive="s">Brake</button><button data-drive="w">Gas</button></div>
+</section>
+<dialog><h2>Paused</h2><p>WASD or arrow keys to drive</p><p>M for sound · R to restart</p><button id="resume">Resume</button></dialog>
+</main>
+</body></html>

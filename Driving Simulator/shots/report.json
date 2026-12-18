@@ -1,0 +1,218 @@
+[
+  {
+    "name": "default-chromium-1440",
+    "url": "http://127.0.0.1:8080",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 5.5,
+    "ms_per_frame": 16.5,
+    "fps": 60.8,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL-N), OpenGL ES 3.2)"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": 10,
+    "file": "shots/default-chromium-1440.png"
+  },
+  {
+    "name": "default-chromium-768",
+    "url": "http://127.0.0.1:8080",
+    "browser": "chromium",
+    "width": 768,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 1.49,
+    "ms_per_frame": 16.6,
+    "fps": 60.3,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL-N), OpenGL ES 3.2)"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": 17,
+    "file": "shots/default-chromium-768.png"
+  },
+  {
+    "name": "default-chromium-390",
+    "url": "http://127.0.0.1:8080",
+    "browser": "chromium",
+    "width": 390,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 2.92,
+    "ms_per_frame": 16.6,
+    "fps": 60.2,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL-N), OpenGL ES 3.2)"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 72,
+      "textures": 8,
+      "programs": 11
+    },
+    "heapMB": 10,
+    "file": "shots/default-chromium-390.png"
+  },
+  {
+    "name": "default-chromium-1440-reduced",
+    "url": "http://127.0.0.1:8080",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": true,
+    "scroll": null,
+    "ready_s": 2.42,
+    "ms_per_frame": 16.5,
+    "fps": 60.7,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL-N), OpenGL ES 3.2)"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": 10,
+    "file": "shots/default-chromium-1440-reduced.png"
+  },
+  {
+    "name": "default-webkit-1440",
+    "url": "http://127.0.0.1:8080",
+    "browser": "webkit",
+    "width": 1440,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 8.73,
+    "ms_per_frame": 34.6,
+    "fps": 28.9,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "Apple GPU"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": null,
+    "file": "shots/default-webkit-1440.png"
+  },
+  {
+    "name": "default-webkit-768",
+    "url": "http://127.0.0.1:8080",
+    "browser": "webkit",
+    "width": 768,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 8.95,
+    "ms_per_frame": 35.7,
+    "fps": 28.0,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "Apple GPU"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": null,
+    "file": "shots/default-webkit-768.png"
+  },
+  {
+    "name": "default-webkit-390",
+    "url": "http://127.0.0.1:8080",
+    "browser": "webkit",
+    "width": 390,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 6.77,
+    "ms_per_frame": 33.8,
+    "fps": 29.6,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "Apple GPU"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 72,
+      "textures": 8,
+      "programs": 11
+    },
+    "heapMB": null,
+    "file": "shots/default-webkit-390.png"
+  },
+  {
+    "name": "default-webkit-1440-reduced",
+    "url": "http://127.0.0.1:8080",
+    "browser": "webkit",
+    "width": 1440,
+    "reduced": true,
+    "scroll": null,
+    "ready_s": 8.04,
+    "ms_per_frame": 17.0,
+    "fps": 58.8,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "Apple GPU"
+    },
+    "three": {
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 11
+    },
+    "heapMB": null,
+    "file": "shots/default-webkit-1440-reduced.png"
+  }
+]

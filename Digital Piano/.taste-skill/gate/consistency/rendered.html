@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-type="software"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141517">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<title>Digital Piano</title>
+<meta name="description" content="Play three octaves with your keyboard, mouse or touchscreen.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer="" src="gsap.min.js"></script>
+<script defer="" src="piano.js"></script>
+</head>
+<body>
+<a class="skip" href="#keys">Skip to piano keys</a>
+<header>
+<h1><svg viewBox="0 0 36 32" class="mark" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 2h6L7 30H1zm9 0h6l-4 19h-6zm9 0h6l-6 28h-6z"></path></svg>Digital Piano</h1>
+<button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7m0 3v.1"></path></svg><span>How to play</span></button>
+<button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></svg></button>
+</header>
+<main>
+<div class="scope"><canvas aria-hidden="true" width="1440" style="opacity: 1;" height="252"></canvas><output id="notes"></output></div>
+<section aria-label="Piano" data-enter="" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+<div class="controls">
+<label class="voice">
+<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M9 5v14m6-14v14M8 5v8h2V5m4 0v8h2V5"></path></svg>
+<select id="tone" aria-label="Piano sound"><option>Grand Piano</option><option>Soft Piano</option><option>Bright Piano</option></select>
+<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+</label>
+<label class="volume"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14"></path></svg><input type="range" value="75" aria-label="Volume" id="volume" style="--fill: 75%;"><output id="level" for="volume">75%</output></label>
+<button id="sustain" role="switch" aria-checked="false">Sustain<i></i></button>
+<button id="labels" role="switch" aria-checked="true">Key labels<i></i></button>
+</div>
+<nav aria-label="Octave"><button aria-pressed="false"> C3 – B3 </button><button aria-pressed="true"> C4 – B4 </button><button aria-pressed="false"> C5 – C6 </button></nav>
+<div id="keys" tabindex="-1" style="--count: 22;"><button class="key" data-note="C3" aria-label="C3, key 1"><span>C3</span><kbd>1</kbd></button><button class="key black" data-note="C♯3" aria-label="C sharp 3, key 2" style="--pos: 1;"><span>C♯3</span><kbd>2</kbd></button><button class="key" data-note="D3" aria-label="D3, key 3"><span>D3</span><kbd>3</kbd></button><button class="key black" data-note="D♯3" aria-label="D sharp 3, key 4" style="--pos: 2;"><span>D♯3</span><kbd>4</kbd></button><button class="key" data-note="E3" aria-label="E3, key 5"><span>E3</span><kbd>5</kbd></button><button class="key" data-note="F3" aria-label="F3, key 6"><span>F3</span><kbd>6</kbd></button><button class="key black" data-note="F♯3" aria-label="F sharp 3, key 7" style="--pos: 4;"><span>F♯3</span><kbd>7</kbd></button><button class="key" data-note="G3" aria-label="G3, key 8"><span>G3</span><kbd>8</kbd></button><button class="key black" data-note="G♯3" aria-label="G sharp 3, key 9" style="--pos: 5;"><span>G♯3</span><kbd>9</kbd></button><button class="key" data-note="A3" aria-label="A3, key 0"><span>A3</span><kbd>0</kbd></button><button class="key black" data-note="A♯3" aria-label="A sharp 3, key -" style="--pos: 6;"><span>A♯3</span><kbd>-</kbd></button><button class="key" data-note="B3" aria-label="B3, key ="><span>B3</span><kbd>=</kbd></button><button class="key" data-note="C4" aria-label="C4, key Q"><span>C4</span><kbd>Q</kbd></button><button class="key black" data-note="C♯4" aria-label="C sharp 4, key W" style="--pos: 8;"><span>C♯4</span><kbd>W</kbd></button><button class="key" data-note="D4" aria-label="D4, key E"><span>D4</span><kbd>E</kbd></button><button class="key black" data-note="D♯4" aria-label="D sharp 4, key R" style="--pos: 9;"><span>D♯4</span><kbd>R</kbd></button><button class="key" data-note="E4" aria-label="E4, key T"><span>E4</span><kbd>T</kbd></button><button class="key" data-note="F4" aria-label="F4, key Y"><span>F4</span><kbd>Y</kbd></button><button class="key black" data-note="F♯4" aria-label="F sharp 4, key U" style="--pos: 11;"><span>F♯4</span><kbd>U</kbd></button><button class="key" data-note="G4" aria-label="G4, key I"><span>G4</span><kbd>I</kbd></button><button class="key black" data-note="G♯4" aria-label="G sharp 4, key O" style="--pos: 12;"><span>G♯4</span><kbd>O</kbd></button><button class="key" data-note="A4" aria-label="A4, key P"><span>A4</span><kbd>P</kbd></button><button class="key black" data-note="A♯4" aria-label="A sharp 4, key [" style="--pos: 13;"><span>A♯4</span><kbd>[</kbd></button><button class="key" data-note="B4" aria-label="B4, key ]"><span>B4</span><kbd>]</kbd></button><button class="key" data-note="C5" aria-label="C5, key A"><span>C5</span><kbd>A</kbd></button><button class="key black" data-note="C♯5" aria-label="C sharp 5, key S" style="--pos: 15;"><span>C♯5</span><kbd>S</kbd></button><button class="key" data-note="D5" aria-label="D5, key D"><span>D5</span><kbd>D</kbd></button><button class="key black" data-note="D♯5" aria-label="D sharp 5, key F" style="--pos: 16;"><span>D♯5</span><kbd>F</kbd></button><button class="key" data-note="E5" aria-label="E5, key G"><span>E5</span><kbd>G</kbd></button><button class="key" data-note="F5" aria-label="F5, key H"><span>F5</span><kbd>H</kbd></button><button class="key black" data-note="F♯5" aria-label="F sharp 5, key J" style="--pos: 18;"><span>F♯5</span><kbd>J</kbd></button><button class="key" data-note="G5" aria-label="G5, key K"><span>G5</span><kbd>K</kbd></button><button class="key black" data-note="G♯5" aria-label="G sharp 5, key L" style="--pos: 19;"><span>G♯5</span><kbd>L</kbd></button><button class="key" data-note="A5" aria-label="A5, key ;"><span>A5</span><kbd>;</kbd></button><button class="key black" data-note="A♯5" aria-label="A sharp 5, key '" style="--pos: 20;"><span>A♯5</span><kbd>'</kbd></button><button class="key" data-note="B5" aria-label="B5, key Z"><span>B5</span><kbd>Z</kbd></button><button class="key" data-note="C6" aria-label="C6, key X"><span>C6</span><kbd>X</kbd></button></div>
+</section>
+<footer><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"></rect><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15h8"></path></svg><span>Use your keyboard or click the keys</span><b></b>Hold <kbd>Space</kbd> to sustain</footer>
+</main>
+<dialog aria-labelledby="guide">
+<form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></form>
+<h2 id="guide">How to play</h2>
+<p>Tap or click a key. Slide across the keys to play a run, or hold several notes together for a chord.</p>
+<p>The upper label names the note. The box below shows the matching computer key on a US keyboard. Try Q, T and I together for a C major chord.</p>
+<p>On small screens, choose the range above the keys. C4 is middle C.</p>
+<p>Turn on Sustain to let notes ring after you release them. For a temporary pedal, hold the space bar while playing.</p>
+</dialog>
+
+</body></html>

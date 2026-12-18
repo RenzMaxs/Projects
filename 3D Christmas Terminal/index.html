@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merry Christmas</title>
+  <meta name="description" content="Send a personal Christmas wish written in starlight.">
+  <meta name="theme-color" content="#050819">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28' fill='pink'%3E✧%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js">
+  <script type="importmap">
+    {"imports":{
+      "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js"
+    }}
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<main>
+<section class="hero" data-enter aria-label="Christmas greeting">
+  <div class="wrap">
+  <canvas aria-label="Christmas tree of light. Drag to rotate, scroll or pinch to zoom, tap to transform."></canvas>
+  <div class="greeting">
+    <h1><span>Merry</span> Christmas</h1>
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path id="branch" d="M16 16V1m-4 3 4 4 4-4m-8 6 4 4 4-4"/>
+        <use href="#branch" transform="rotate(60 16 16)"/><use href="#branch" transform="rotate(120 16 16)"/>
+        <use href="#branch" transform="rotate(180 16 16)"/><use href="#branch" transform="rotate(240 16 16)"/><use href="#branch" transform="rotate(300 16 16)"/>
+      </svg>
+    </div>
+    <p id="recipient" dir="auto"></p>
+    <p id="wish" dir="auto">Wishing you a season filled with love, light, and a little magic.</p>
+  </div>
+  <div class="bar">
+    <button id="edit" class="glass ui"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Personalize</button>
+    <button class="glass ui" id="sound" aria-label="Play music" title="Play music" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+    </button>
+    <button class="glass" id="view" aria-pressed="false" aria-label="Hide controls" title="Hide controls">
+      <svg viewBox="0 0 24 24"><path class="off" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="on" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></svg>
+    </button>
+  </div>
+  <div class="dock glass ui" role="group" aria-label="Scene controls">
+    <div class="themes" role="group" aria-label="Colors">
+      <button aria-label="Cyber Neon" title="Cyber Neon" aria-pressed="true"></button>
+      <button aria-label="Classic Emerald &amp; Gold" title="Classic Emerald &amp; Gold" aria-pressed="false"></button>
+      <button aria-label="Arctic Frost" title="Arctic Frost" aria-pressed="false"></button>
+    </div>
+    <button id="morph" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 4Q10 13 2 14Q10 15 10 22Q11 15 18 14Q11 13 10 4ZM18 2v7m-3.5-3.5h7M20 17v4m-2-2h4"/></svg><span>Nebula</span></button>
+    <button id="rotate" aria-label="Auto-rotate" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 17C0 15 0 9 9 7s17 4 11 8q-3 3-10 3m4-4-4 4 4 4"/></svg><span>Auto-rotate</span><i></i></button>
+  </div>
+  </div>
+</section>
+</main>
+<dialog aria-labelledby="heading" class="glass">
+  <form>
+    <h2 id="heading">Personalize your greeting</h2>
+    <label>Recipient<input name="to" maxlength="30" placeholder="Name" dir="auto"></label>
+    <label>Message<textarea name="msg" maxlength="120" rows="3" dir="auto"></textarea></label>
+    <small>Saving adds your greeting to the page link.</small>
+    <div><button type="button" id="cancel">Cancel</button><button class="save">Save greeting</button></div>
+  </form>
+</dialog>
+</body>
+</html>

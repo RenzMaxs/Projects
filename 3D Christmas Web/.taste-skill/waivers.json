@@ -1,0 +1,6 @@
+[
+  {"check":"copy-fact","target":"h1#greeting","reason":"The requested heading is a holiday wish. There is no product, price or platform to advertise."},
+  {"check":"moment-none","target":"(the page)","reason":"The single-screen greeting uses the requested GSAP tree assembly and particle morph as its interactive moments."},
+  {"check":"overlap-text","target":"canvas#sky","reason":"The full-screen sky sits behind the greeting. The camera fits the tree below the lettering at all tested sizes."},
+  {"check":"container-edges","target":"main > section.hero \"Merry","reason":"The WebGL greeting fills the viewport. Matched left and right insets for floating controls are intentional."}
+]

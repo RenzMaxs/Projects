@@ -1,0 +1,265 @@
+{
+ "start": "2026-12-13T14:21:24.034Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-17T11:03:48.445Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T11:15:48.997Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T20:07:17.655Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "interactive 3D Christmas greeting",
+  "primary": "Personalize",
+  "rounds": 3,
+  "start": "2026-12-13T14:21:24.034Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "fef649607fae32f2:b2638608",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "69abae5d492ebc36",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "overlap-text",
+    "where": "canvas#sky",
+    "msg": "lies over the text \"Merry Christmas\" (h1#greeting > span)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "canvas#sky"
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "h1#greeting \"Merry Christmas\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "h1#greeting \"Merry Christmas\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section.hero \"Merry Christmas Wishing you a season of \"",
+    "msg": "the content of section 1 runs 0px from the left and 0px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section.hero \"Merry Christmas Wishing you a season of \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "button#edit \"Personalize\"",
+    "msg": "\"Personalize\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.wrap > div.hero-text > div.bottom.hideable > p.hint \"Drag to rotate · Scroll to zoom · Tap fo\"",
+    "msg": "a small 12px line is laid over the lower half of the canvas: \"Drag to rotate · Scroll to zoom · Tap fo...\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "effect-kind",
+    "where": "canvas#sky",
+    "msg": "particle code or heavy canvas 2D drawing on a software page: check it is a deliberate scene",
+    "fix": "keep particles to the one big scene, or take them off",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "button#edit \"Personalize\"",
+    "msg": "the first Tab stop is \"Personalize\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.wrap > div.hero-text > div.bottom.hideable > p.hint \"Drag to rotate · Pinch to zoom · Tap for\"",
+    "msg": "a small 11px line is laid over the lower half of the canvas: \"Drag to rotate · Pinch to zoom · Tap for...\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 107,
+   "layout": 25
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "overlap-text",
+   "where": "canvas#sky",
+   "msg": "lies over the text \"Merry Christmas\" (h1#greeting > span)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "canvas#sky"
+   ],
+   "reason": "The full-screen sky sits behind the greeting. The camera fits the tree below the lettering at all tested sizes."
+  },
+  {
+   "check": "copy-fact",
+   "where": "h1#greeting \"Merry Christmas\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "h1#greeting \"Merry Christmas\""
+   ],
+   "reason": "The requested heading is a holiday wish. There is no product, price or platform to advertise."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "The single-screen greeting uses the requested GSAP tree assembly and particle morph as its interactive moments."
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section.hero \"Merry Christmas Wishing you a season of \"",
+   "msg": "the content of section 1 runs 0px from the left and 0px from the right: the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section.hero \"Merry Christmas Wishing you a season of \""
+   ],
+   "reason": "The WebGL greeting fills the viewport. Matched left and right insets for floating controls are intentional."
+  }
+ ],
+ "warnCount": 6,
+ "at": "2026-12-17T20:07:17.657Z"
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T02:36:35.451Z",
+  "title": "Design System: Demon 170",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent",
+        "canonical": "#ff692b",
+        "tonalRamp": [
+          "oklch(15% 0.034 40)",
+          "oklch(26% 0.085 40)",
+          "oklch(38% 0.128 40)",
+          "oklch(49% 0.170 40)",
+          "oklch(61% 0.170 40)",
+          "oklch(72% 0.145 40)",
+          "oklch(84% 0.085 40)",
+          "oklch(95% 0.026 40)"
+        ]
+      },
+      "instrument": {
+        "role": "instrument",
+        "displayName": "Instrument",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 40)",
+          "oklch(26% 0.000 40)",
+          "oklch(38% 0.000 40)",
+          "oklch(49% 0.000 40)",
+          "oklch(61% 0.000 40)",
+          "oklch(72% 0.000 40)",
+          "oklch(84% 0.000 40)",
+          "oklch(95% 0.000 40)"
+        ]
+      },
+      "control": {
+        "role": "control",
+        "displayName": "Control",
+        "canonical": "#12152080",
+        "tonalRamp": [
+          "oklch(15% 0.000 40)",
+          "oklch(26% 0.000 40)",
+          "oklch(38% 0.000 40)",
+          "oklch(49% 0.000 40)",
+          "oklch(61% 0.000 40)",
+          "oklch(72% 0.000 40)",
+          "oklch(84% 0.000 40)",
+          "oklch(95% 0.000 40)"
+        ]
+      },
+      "gas": {
+        "role": "gas",
+        "displayName": "Gas",
+        "canonical": "#ce4a14",
+        "tonalRamp": [
+          "oklch(15% 0.034 40)",
+          "oklch(26% 0.085 40)",
+          "oklch(38% 0.128 40)",
+          "oklch(49% 0.170 40)",
+          "oklch(61% 0.170 40)",
+          "oklch(72% 0.145 40)",
+          "oklch(84% 0.085 40)",
+          "oklch(95% 0.026 40)"
+        ]
+      },
+      "resume": {
+        "role": "resume",
+        "displayName": "Resume",
+        "canonical": "#a3380e",
+        "tonalRamp": [
+          "oklch(15% 0.034 40)",
+          "oklch(26% 0.085 40)",
+          "oklch(38% 0.128 40)",
+          "oklch(49% 0.170 40)",
+          "oklch(61% 0.170 40)",
+          "oklch(72% 0.145 40)",
+          "oklch(84% 0.085 40)",
+          "oklch(95% 0.026 40)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vehicle name"
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "Times and distance"
+      }
+    },
+    "shadows": [
+      {
+        "name": "instrument",
+        "value": "0 1px 3px #000,0 1px 8px #080810",
+        "purpose": "Timing text"
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "transform .16s,background .16s",
+        "purpose": "Control feedback"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-width",
+        "value": "760px"
+      },
+      {
+        "name": "short-height",
+        "value": "540px"
+      },
+      {
+        "name": "narrow-width",
+        "value": "355px"
+      },
+      {
+        "name": "portrait-height",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Restart",
+      "kind": "button",
+      "refersTo": "restart",
+      "description": "Restart the run.",
+      "html": "<button aria-label=\"Restart\" class=\"ds-restart\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4v6h6M3.6 9A9 9 0 1 1 4 16\"/></svg></button>",
+      "css": ".ds-restart{box-sizing:border-box;color:white;color:white;border:1px solid #ffffff45;background:#12152080;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:transform .16s,background .16s;touch-action:none}.ds-restart:hover{background:#121520bb;transform:translateY(-2px)}.ds-restart:active{transform:scale(.94);background:#ad4419}.ds-restart:focus-visible{outline:3px solid white;outline-offset:3px}.ds-restart.ds-restart{}@media(prefers-reduced-motion:reduce){.ds-restart{transition:none}}"
+    },
+    {
+      "name": "Brake",
+      "kind": "button",
+      "refersTo": "brake",
+      "description": "Slow the car.",
+      "html": "<button aria-label=\"Brake\" class=\"ds-brake\">Brake</button>",
+      "css": ".ds-brake{box-sizing:border-box;color:white;color:white;border:1px solid #ffffff45;background:#12152080;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:transform .16s,background .16s;touch-action:none}.ds-brake:hover{background:#121520bb;transform:translateY(-2px)}.ds-brake:active{transform:scale(.94);background:#ad4419}.ds-brake:focus-visible{outline:3px solid white;outline-offset:3px}.ds-brake.ds-brake{width:clamp(58px,18vw,88px);height:68px;border-radius:16px;font:bold 20px Arial}@media(prefers-reduced-motion:reduce){.ds-brake{transition:none}}"
+    },
+    {
+      "name": "Gas",
+      "kind": "button",
+      "refersTo": "gas",
+      "description": "Accelerate.",
+      "html": "<button aria-label=\"Gas\" class=\"ds-gas\">Gas</button>",
+      "css": ".ds-gas{box-sizing:border-box;color:white;color:white;border:1px solid #ffffff45;background:#12152080;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:transform .16s,background .16s;touch-action:none}.ds-gas:hover{background:#121520bb;transform:translateY(-2px)}.ds-gas:active{transform:scale(.94);background:#ad4419}.ds-gas:focus-visible{outline:3px solid white;outline-offset:3px}.ds-gas.ds-gas{width:clamp(58px,18vw,88px);height:68px;border-radius:16px;font:bold 20px Arial;background:#ce4a14}@media(prefers-reduced-motion:reduce){.ds-gas{transition:none}}"
+    },
+    {
+      "name": "Resume",
+      "kind": "button",
+      "refersTo": "resume",
+      "description": "Continue after pausing.",
+      "html": "<button aria-label=\"Resume\" class=\"ds-resume\">Resume</button>",
+      "css": ".ds-resume{box-sizing:border-box;color:white;color:white;border:1px solid #ffffff45;background:#12152080;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:transform .16s,background .16s;touch-action:none}.ds-resume:hover{background:#121520bb;transform:translateY(-2px)}.ds-resume:active{transform:scale(.94);background:#ad4419}.ds-resume:focus-visible{outline:3px solid white;outline-offset:3px}.ds-resume.ds-resume{width:100%;border-radius:8px;background:#a3380e;font:inherit;margin-top:24px;font:600 16px Arial}@media(prefers-reduced-motion:reduce){.ds-resume{transition:none}}"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "keycap",
+      "description": "Show the accelerator key.",
+      "html": "<kbd class=\"ds-keycap\">W</kbd>",
+      "css": ".ds-keycap{box-sizing:border-box;color:white;display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #fffa;border-bottom-width:3px;border-radius:6px;margin:0 4px;font:bold 17px Arial;background:#17182280}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Keep the road in view.",
+    "overview": "The orange Challenger anchors the chase view. Lane markings lead the eye toward traffic and red rock mesas fading into the sunset. Instruments sit at the edges so the driver can follow the road to the horizon.",
+    "keyCharacteristics": [],
+    "rules": [],
+    "dos": [
+      "Do keep a visible white focus ring on keyboard controls."
+    ],
+    "donts": [
+      "Don't cover the vanishing point with persistent controls."
+    ]
+  }
+}

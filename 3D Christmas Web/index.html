@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merry Christmas in Starlight</title>
+  <meta name="description" content="Write a Christmas wish and watch a tree of twinkling lights turn into a spiral of stars.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#030819">
+  <meta property="og:title" content="Merry Christmas in Starlight">
+  <meta property="og:description" content="A Christmas greeting written in stars.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd782' d='M16 0l4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js"
+    }
+  }
+  </script>
+  <script>document.documentElement.classList.add('m-enter')</script>
+  <script type="module" src="main.js" onerror="showStill()"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" data-enter aria-labelledby="greeting">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="preview" aria-hidden="true" width="640" height="840" hidden></canvas>
+      <div class="wrap">
+        <div class="hero-text">
+          <header aria-live="polite">
+            <h1 id="greeting"><span>Merry Christmas</span></h1>
+            <p id="recipient" dir="auto" hidden></p>
+            <p id="message" dir="auto">Wishing you a season of joy and wonder</p>
+          </header>
+          <div class="top">
+            <button id="edit" class="glass hideable" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M2.5 7l9.5 7 9.5-7"/></svg>
+              Personalize
+            </button>
+            <button class="glass circle hideable" id="music" aria-label="Play music" aria-pressed="false" title="Play music">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+            </button>
+            <button class="glass circle" id="clean" aria-label="Hide controls" aria-pressed="false" title="Hide controls">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg>
+            </button>
+          </div>
+          <div class="bottom hideable">
+            <div class="dock glass">
+              <div class="colors" role="group" aria-label="Color theme">
+                <button aria-pressed="true" aria-label="Cyber Neon" title="Cyber Neon" data-theme="neon"></button>
+                <button aria-pressed="false" aria-label="Classic Emerald &amp; Gold" title="Classic Emerald &amp; Gold" data-theme="classic"></button>
+                <button aria-pressed="false" aria-label="Arctic Frost" title="Arctic Frost" data-theme="frost"></button>
+              </div>
+              <i></i>
+              <button id="rotate" aria-label="Pause auto-rotation" title="Pause auto-rotation" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7C4 7 1 9.4 1 12c0 3 4.8 5.5 11 5.5S23 15 23 12c0-1.8-1.7-3.4-4.5-4.4M7 3.5l3.5 3.4L7 10.5"/><path d="M12 13v-2"/></svg>
+              </button>
+              <i></i>
+              <button id="morph" aria-pressed="false" title="Transform into a nebula">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M9.5 4.5C11 11 11 11 18 13c-7 1.6-7 1.6-8.5 8.5C8 14.6 8 14.6 1.5 13c6.5-2 6.5-2 8-8.5ZM18 1v7m-3.5-3.5h7M20 17v4m-2-2h4"/><path class="on" d="M12 2 6 10h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3ZM12 20v2"/></svg>
+                <span>Nebula</span>
+              </button>
+            </div>
+            <p class="hint">Drag to rotate <b>·</b> <span>Scroll</span> to zoom <b>·</b> Tap for sparkles</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+  <noscript>Enable JavaScript to light up the tree.</noscript>
+  <script>
+    // A lightweight still for slow module downloads or unavailable WebGL.
+    function showStill() {
+      const root = document.documentElement;
+      drawStill();
+      root.classList.remove('m-enter', 'live');
+      root.classList.add('still');
+      const params = new URLSearchParams(location.search);
+      if (params.get('to')) {
+        const recipient = document.getElementById('recipient');
+        recipient.hidden = false;
+        recipient.textContent = 'For ' + params.get('to').slice(0, 36);
+      }
+      if (params.get('msg')) document.getElementById('message').textContent = params.get('msg').slice(0, 140);
+    }
+    function drawStill() {
+      const canvas = document.getElementById('preview');
+      if (!canvas.hidden) return;
+      canvas.hidden = false;
+      const ctx = canvas.getContext('2d');
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 17000; i++) {
+        const t = Math.sqrt(Math.random());
+        const ribbon = i < 4200;
+        const a = ribbon ? 31*t + .15*Math.random() : Math.random()*6.28;
+        const r = t * (ribbon ? 298 : 268*Math.sqrt(Math.random()));
+        const size = Math.random()**4 * 4 + 1;
+        ctx.fillStyle = ribbon ? '#ff279bb0' : i%11 ? '#00ffe5ab' : '#ffcc75';
+        ctx.beginPath();
+        ctx.arc(320 + r*Math.sin(a), 94 + 666*t + .13*r*Math.cos(a), size/2, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.fillStyle = ctx.shadowColor = '#ffd076';
+      ctx.shadowBlur = 28;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i%2 ? 22 : 49;
+        ctx.lineTo(320 + Math.sin(i*Math.PI/5)*r, 58 - Math.cos(i*Math.PI/5)*r);
+      }
+      ctx.fill();
+    }
+    setTimeout(() => {
+      if (!document.documentElement.classList.contains('live')) drawStill();
+    }, 450);
+  </script>
+  <dialog class="t-modal glass" aria-labelledby="form-title">
+    <form>
+      <button type="button" class="circle" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="form-title">Personalize your greeting</h2>
+      <label>Recipient<input name="to" placeholder="Name" maxlength="36" dir="auto" autocomplete="off"></label>
+      <label>Message<textarea name="msg" placeholder="Write a Christmas wish" rows="3" maxlength="140" dir="auto"></textarea></label>
+      <div class="actions">
+        <button type="button" id="copy" class="glass">Copy link</button>
+        <button type="submit">Apply</button>
+      </div>
+      <output aria-live="polite"></output>
+      <input aria-label="Greeting link" id="link" readonly hidden>
+    </form>
+  </dialog>
+</body>
+</html>

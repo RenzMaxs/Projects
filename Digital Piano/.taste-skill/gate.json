@@ -1,0 +1,730 @@
+{
+ "start": "2026-12-18T03:18:50.074Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-18T03:26:35.694Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 19,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "web/index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Digital piano",
+  "primary": "Play notes",
+  "rounds": 3,
+  "start": "2026-12-18T03:18:50.074Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "65449525a6a74ac2:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "65449525a6a74ac2",
+ "page": "web/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "hero-fill",
+    "where": "main > section \"Grand Piano Soft Piano Bright Piano 75% \"",
+    "msg": "the next section shows on the first screen: it starts at 336px on a 900px screen (the hero ends at 336px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main > section \"Grand Piano Soft Piano Bright Piano 75% \""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main > div.scope",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main > div.scope"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main > section \"Grand Piano Soft Piano Bright Piano 75% \"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main > section \"Grand Piano Soft Piano Bright Piano 75% \""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main > div.scope",
+    "msg": "the hero ends at 336px on a 900px screen, 564px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main > div.scope"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main > section \"Grand PianoSoft PianoBright Piano 75% Su\"",
+    "msg": "564px of the next section shows on the first screen (from 336px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main > section \"Grand PianoSoft PianoBright Piano 75% Su\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > footer \"Use your keyboard or click the keysHold \"",
+    "msg": "the section is 105px tall (0.1 screens), 795px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > footer \"Use your keyboard or click the keysHold \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section \"Grand PianoSoft PianoBright Piano 75% Su\"",
+    "msg": "the section is 459px tall (0.5 screens), 441px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section \"Grand PianoSoft PianoBright Piano 75% Su\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > div.scope",
+    "msg": "the section starts at 84px, 84px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > div.scope"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main > div.scope",
+    "msg": "the screen at scroll 0px (stride 0) shows 252px of section 1 beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main > div.scope"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main > footer \"Use your keyboard or click the keysHold \"",
+    "msg": "a <footer> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main > footer \"Use your keyboard or click the keysHold \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#keys \"C31C♯32D33D♯34E35F36F♯37G38G♯39A30A♯3-B3\"",
+    "msg": "a band: a box 98% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#keys \"C31C♯32D33D♯34E35F36F♯37G38G♯39A30A♯3-B3\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > footer \"Use your keyboard or click the keysHold \"",
+    "msg": "the content of section 3 runs 516px from the left and 559px from the right (read from its outermost blocks: no .wrap): the page's container starts at 74px; 516 and 559px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > footer \"Use your keyboard or click the keysHold \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header \"Digital Piano How to play\"",
+    "msg": "the nav's content runs 104px from the left and 58px from the right (read from its outermost blocks: no .wrap): the page's container starts at 74px; 104 and 58px are not one margin (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header \"Digital Piano How to play\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip \"Skip to piano keys\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip \"Skip to piano keys\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > div.scope",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 3 more like it: main > div.scope > canvas, \"Grand PianoSoft PianoBri\", \"Use your keyboard or cli\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > div.scope"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "button#expand \"Full screen\"",
+    "msg": "\"Full screen\" runs 1338-1382px, outside the container lines of the nav at 74-1366px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "button#expand \"Full screen\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section > div.controls > label.voice \"Grand PianoSoft PianoBright Piano\"",
+    "msg": "1 text block starts on a left line at x 103, 29px from the container's left: text starts on the container's left, or on one split line (x 622, 732, 842) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section > div.controls > label.voice \"Grand PianoSoft PianoBright Piano\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "main > section > div.controls > label.voice \"Grand Piano Soft Piano Bright Piano\"",
+    "msg": "its first line sits 23px under the top edge of section, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "div#keys > button.key:nth-of-type(1) \"C3 1\"",
+    "msg": "its button sits 16px above the lower edge of section, where the ground changes to the footer",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Play notes\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main > div.scope / main > section",
+    "msg": "23px between these sections, -40% against the median 39px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main > section / main > footer",
+    "msg": "54px between these sections, +40% against the median 39px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 99,
+   "layout": 19
+  }
+ },
+ "open": [
+  {
+   "check": "hero-fill",
+   "where": "main > section \"Grand Piano Soft Piano Bright Piano 75% \"",
+   "msg": "the next section shows on the first screen: it starts at 336px on a 900px screen (the hero ends at 336px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main > section \"Grand Piano Soft Piano Bright Piano 75% \""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main > div.scope",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main > div.scope"
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main > section \"Grand Piano Soft Piano Bright Piano 75% \"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main > section \"Grand Piano Soft Piano Bright Piano 75% \""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main > div.scope",
+   "msg": "the hero ends at 336px on a 900px screen, 564px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main > div.scope"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main > section \"Grand PianoSoft PianoBright Piano 75% Su\"",
+   "msg": "564px of the next section shows on the first screen (from 336px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main > section \"Grand PianoSoft PianoBright Piano 75% Su\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > footer \"Use your keyboard or click the keysHold \"",
+   "msg": "the section is 105px tall (0.1 screens), 795px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > footer \"Use your keyboard or click the keysHold \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section \"Grand PianoSoft PianoBright Piano 75% Su\"",
+   "msg": "the section is 459px tall (0.5 screens), 441px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section \"Grand PianoSoft PianoBright Piano 75% Su\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > div.scope",
+   "msg": "the section starts at 84px, 84px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > div.scope"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main > div.scope",
+   "msg": "the screen at scroll 0px (stride 0) shows 252px of section 1 beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main > div.scope"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main > footer \"Use your keyboard or click the keysHold \"",
+   "msg": "a <footer> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main > footer \"Use your keyboard or click the keysHold \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#keys \"C31C♯32D33D♯34E35F36F♯37G38G♯39A30A♯3-B3\"",
+   "msg": "a band: a box 98% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#keys \"C31C♯32D33D♯34E35F36F♯37G38G♯39A30A♯3-B3\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > footer \"Use your keyboard or click the keysHold \"",
+   "msg": "the content of section 3 runs 516px from the left and 559px from the right (read from its outermost blocks: no .wrap): the page's container starts at 74px; 516 and 559px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > footer \"Use your keyboard or click the keysHold \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header \"Digital Piano How to play\"",
+   "msg": "the nav's content runs 104px from the left and 58px from the right (read from its outermost blocks: no .wrap): the page's container starts at 74px; 104 and 58px are not one margin (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header \"Digital Piano How to play\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip \"Skip to piano keys\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip \"Skip to piano keys\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > div.scope",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 3 more like it: main > div.scope > canvas, \"Grand PianoSoft PianoBri\", \"Use your keyboard or cli\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > div.scope"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "button#expand \"Full screen\"",
+   "msg": "\"Full screen\" runs 1338-1382px, outside the container lines of the nav at 74-1366px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "button#expand \"Full screen\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section > div.controls > label.voice \"Grand PianoSoft PianoBright Piano\"",
+   "msg": "1 text block starts on a left line at x 103, 29px from the container's left: text starts on the container's left, or on one split line (x 622, 732, 842) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section > div.controls > label.voice \"Grand PianoSoft PianoBright Piano\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 6,
+ "at": "2026-12-18T03:26:35.697Z"
+}

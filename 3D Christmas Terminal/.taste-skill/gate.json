@@ -1,0 +1,921 @@
+{
+ "start": "2026-12-17T10:51:28.817Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-17T11:12:31.620Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T11:16:22.320Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 25,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Interactive Christmas greeting",
+  "primary": "Personalize",
+  "rounds": 3,
+  "start": "2026-12-17T10:51:28.817Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "01d1d6f1f7cc335d:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "01d1d6f1f7cc335d",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "nav",
+    "where": "(the first screen)",
+    "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "(the first screen)"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main > section",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main > section"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main > div.dock.glass \"Nebula Auto-rotate\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "main > section > div.wrap > h1 \"Merry Christmas\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "main > section > div.wrap > h1 \"Merry Christmas\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main > div.bar \"Personalize\"",
+    "msg": "the hero ends at 76px on a 900px screen, 824px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main > div.bar \"Personalize\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+    "msg": "671px of the next section shows on the first screen (from 229px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main > section \"Merry Christmas Wishing you a season fil\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+    "msg": "the section is 64px tall (0.1 screens), 836px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > div.dock.glass \"Nebula Auto-rotate\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+    "msg": "the section is 389px tall (0.4 screens), 511px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section \"Merry Christmas Wishing you a season fil\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > div.bar \"Personalize\"",
+    "msg": "the section starts at 32px, 32px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > div.bar \"Personalize\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 64px of section 3 and the content of 3 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main > div.dock.glass \"Nebula Auto-rotate\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main > canvas \"Christmas tree of light. Drag to rotate,\"",
+    "msg": "a <canvas> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main > canvas \"Christmas tree of light. Drag to rotate,\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main > div.bar \"Personalize\"",
+    "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main > div.bar \"Personalize\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+    "msg": "the content of section 2 runs 50px from the left and 713px from the right: 50 and 713px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section \"Merry Christmas Wishing you a season fil\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+    "msg": "the content of section 3 runs 50px from the left and 502px from the right (read from its outermost blocks: no .wrap): 50 and 502px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > div.dock.glass \"Nebula Auto-rotate\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > div.bar \"Personalize\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > div.bar \"Personalize\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "button#view \"Hide controls\"",
+    "msg": "\"Hide controls\" runs 1353-1397px, outside the container lines of section 1 at 50-938px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "button#view \"Hide controls\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "p#wish \"Wishing you a season filled with love, l\"",
+    "msg": "1 text block starts on a left line at x 233, 182px from the container's left: text starts on the container's left, or on one split line (x 430, 506, 582) (and 1 more like it: x 191) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "p#wish \"Wishing you a season filled with love, l\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section > div.wrap > h1 \"Merry Christmas\"",
+    "msg": "\"Merry Christmas\" is set centred across 677px, over half the 677px container: text that wide is set left (and 2 more like it: \"Merry\", \"Wishing you a season fil\") (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section > div.wrap > h1 \"Merry Christmas\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "button#view \"Hide controls\"",
+    "msg": "\"Hide controls\" ends at 1397px, past the container's right line at 938px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "button#view \"Hide controls\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "button#sound \"Play music\"",
+    "msg": "\"Play music\" ends at 1341px, past the container's right line at 938px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "button#sound \"Play music\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main > div.dock.glass \"Nebula\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main > div.dock.glass \"Nebula\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section p \"Wishing you a season filled with\"",
+    "msg": "starts at x 183.2; the lines are 50.4 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section p \"Wishing you a season filled with\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section section \"Merry Christmas Wishing you a se\"",
+    "msg": "389px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section section \"Merry Christmas Wishing you a se\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section section \"Merry Christmas Wishing you a se\"",
+    "msg": "starts at y 229, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section section \"Merry Christmas Wishing you a se\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "button#edit \"Personalize\"",
+    "msg": "\"Personalize\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Personalize\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "(the page)",
+    "msg": "the page has no visible h1",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "button#edit \"Personalize\"",
+    "msg": "the first Tab stop is \"Personalize\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 187,
+   "layout": 18
+  }
+ },
+ "open": [
+  {
+   "check": "nav",
+   "where": "(the first screen)",
+   "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "(the first screen)"
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main > section",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main > section"
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main > div.dock.glass \"Nebula Auto-rotate\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "main > section > div.wrap > h1 \"Merry Christmas\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "main > section > div.wrap > h1 \"Merry Christmas\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main > div.bar \"Personalize\"",
+   "msg": "the hero ends at 76px on a 900px screen, 824px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main > div.bar \"Personalize\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+   "msg": "671px of the next section shows on the first screen (from 229px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main > section \"Merry Christmas Wishing you a season fil\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+   "msg": "the section is 64px tall (0.1 screens), 836px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > div.dock.glass \"Nebula Auto-rotate\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+   "msg": "the section is 389px tall (0.4 screens), 511px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section \"Merry Christmas Wishing you a season fil\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > div.bar \"Personalize\"",
+   "msg": "the section starts at 32px, 32px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > div.bar \"Personalize\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 64px of section 3 and the content of 3 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main > div.dock.glass \"Nebula Auto-rotate\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main > canvas \"Christmas tree of light. Drag to rotate,\"",
+   "msg": "a <canvas> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main > canvas \"Christmas tree of light. Drag to rotate,\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main > div.bar \"Personalize\"",
+   "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main > div.bar \"Personalize\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section \"Merry Christmas Wishing you a season fil\"",
+   "msg": "the content of section 2 runs 50px from the left and 713px from the right: 50 and 713px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section \"Merry Christmas Wishing you a season fil\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > div.dock.glass \"Nebula Auto-rotate\"",
+   "msg": "the content of section 3 runs 50px from the left and 502px from the right (read from its outermost blocks: no .wrap): 50 and 502px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > div.dock.glass \"Nebula Auto-rotate\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > div.bar \"Personalize\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > div.bar \"Personalize\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "button#view \"Hide controls\"",
+   "msg": "\"Hide controls\" runs 1353-1397px, outside the container lines of section 1 at 50-938px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "button#view \"Hide controls\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "p#wish \"Wishing you a season filled with love, l\"",
+   "msg": "1 text block starts on a left line at x 233, 182px from the container's left: text starts on the container's left, or on one split line (x 430, 506, 582) (and 1 more like it: x 191) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "p#wish \"Wishing you a season filled with love, l\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section > div.wrap > h1 \"Merry Christmas\"",
+   "msg": "\"Merry Christmas\" is set centred across 677px, over half the 677px container: text that wide is set left (and 2 more like it: \"Merry\", \"Wishing you a season fil\") (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section > div.wrap > h1 \"Merry Christmas\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "button#view \"Hide controls\"",
+   "msg": "\"Hide controls\" ends at 1397px, past the container's right line at 938px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "button#view \"Hide controls\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "button#sound \"Play music\"",
+   "msg": "\"Play music\" ends at 1341px, past the container's right line at 938px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "button#sound \"Play music\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main > div.dock.glass \"Nebula\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main > div.dock.glass \"Nebula\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section p \"Wishing you a season filled with\"",
+   "msg": "starts at x 183.2; the lines are 50.4 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section p \"Wishing you a season filled with\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section section \"Merry Christmas Wishing you a se\"",
+   "msg": "389px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section section \"Merry Christmas Wishing you a se\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section section \"Merry Christmas Wishing you a se\"",
+   "msg": "starts at y 229, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section section \"Merry Christmas Wishing you a se\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 5,
+ "at": "2026-12-17T11:16:22.321Z"
+}
