@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS records (
+  id TEXT PRIMARY KEY,
+  version TEXT NOT NULL,
+  value TEXT NOT NULL
+);

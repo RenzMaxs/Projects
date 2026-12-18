@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUINTET</title>
+    <script src="../preview.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="planet" aria-hidden="true"></div>
+
+    <header class="nav">
+      <button
+        class="burger"
+        id="burger"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="People"></nav>
+    </header>
+
+    <a class="logo" href="#top" aria-label="QUINTET home">
+      <img id="logoImg" src="images/logo.webp" alt="" />
+      <span class="logo-fb">Q</span>
+    </a>
+
+    <main id="top">
+      <section class="hero">
+        <div class="stage" data-tilt="7">
+          <div class="group">
+            <img
+              id="groupImg"
+              src="images/group.webp"
+              alt="The Quintets together"
+            />
+          </div>
+          <h1 class="title">QUINTET</h1>
+        </div>
+      </section>
+
+      <section class="about reveal" id="about">
+        <h2>ABOUT US</h2>
+        <p id="aboutText">
+          We are <strong>The Quintets</strong>, a group of seven friends who
+          enjoy spending time together, especially during weekends. Despite
+          having different interests, personalities, and hobbies, we share a
+          strong bond built on laughter, unforgettable memories, and mutual
+          respect. Whether we're playing games, having random conversations, or
+          simply hanging out, we always find ways to enjoy each other's company.
+          We may be different individuals, but together, we create a friendship
+          worth keeping and memories worth remembering.
+        </p>
+      </section>
+
+      <div id="people"></div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

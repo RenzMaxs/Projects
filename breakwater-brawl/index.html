@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111020"><title>Breakwater Brawl · Renzo Arcade</title>
+  <script src="../preview.js"></script>
+  <link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="arena.css">
+  <script defer src="art.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header><a href="../../index.html#projects">← Portfolio</a><button id="sound" aria-pressed="false">Sound off</button></header>
+  <h1>Breakwater <em>Brawl</em></h1>
+  <div class="cabinet">
+    <div class="hud">
+      <div><span>Player · <b>Wake</b></span><meter id="player-hp" aria-label="Wake health" min="0" max="100" value="100"></meter></div>
+      <strong id="clock" aria-label="Seconds remaining">60</strong>
+      <div><span>CPU · <b>Cinder</b></span><meter id="cpu-hp" aria-label="Cinder health" min="0" max="100" value="100"></meter></div>
+    </div>
+    <canvas id="arena" width="384" height="188" aria-label="Wake and Cinder on a dock at sunset"></canvas>
+  </div>
+  <div class="match-bar"><p id="status" role="status">Face Cinder on the evening docks.</p><button id="start" type="button">Start fight</button></div>
+  <div class="controls" aria-label="Fight controls">
+    <div class="pad" aria-label="Movement"><button data-action="left" aria-label="Move left">← <kbd>A</kbd></button><button data-action="right" aria-label="Move right">→ <kbd>D</kbd></button><button data-action="jump">Jump <kbd>W</kbd></button></div>
+    <div class="pad" aria-label="Combat"><button data-action="punch">Punch <kbd>J</kbd></button><button data-action="kick">Kick <kbd>K</kbd></button><button data-action="guard">Guard <kbd>L</kbd></button></div>
+  </div>
+  <p class="tip">Hold Guard to block frontal hits. Kicks reach farther and recover more slowly.</p>
+</main>
+</body></html>

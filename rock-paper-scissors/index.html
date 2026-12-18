@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rock Paper Scissors</title>
+    <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="Rock-Paper-Scissors.css">
+  </head>
+  <body>
+    <main>
+    <h1 class="title">Rock Paper Scissors</h1>
+    <button onclick="
+      playGame('rock');
+    " aria-label="Rock" class="move-button">
+      <span class="move-icon" aria-hidden="true">✊</span>
+    </button>
+
+    <button onclick="
+      playGame('paper');
+    " aria-label="Paper" class="move-button">
+      <span class="move-icon" aria-hidden="true">✋</span>
+    </button>
+
+    <button onclick="
+      playGame('scissors');
+    " aria-label="Scissors" class="move-button">
+      <span class="move-icon" aria-hidden="true">✌</span>
+    </button>
+
+    <p class="js-result result" aria-live="polite"></p>
+    <p class="js-moves"></p>
+    <p class="js-score score"></p>
+
+    <button onclick="
+      score.wins = 0;
+      score.losses = 0;
+      score.ties = 0;
+      demoStorage.save('score', JSON.stringify(score));
+      updateScoreElement();
+    " class="reset-score-button">Reset Score</button>
+
+    </main>
+    <script src="../preview.js"></script>
+    <script src="../storage.js"></script>
+    <script src="Rock-Paper-Scissors.js"></script>
+  </body>
+</html>

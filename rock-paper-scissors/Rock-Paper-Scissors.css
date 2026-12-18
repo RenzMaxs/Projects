@@ -1,0 +1,53 @@
+body {
+  background-color: rgb(25, 25, 25);
+  color: white;
+  font-family: Arial;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.move-icon {
+  height: 50px;
+}
+
+.move-button {
+  background-color: transparent;
+  border: 3px solid white;
+  width: 120px;
+  height: 120px;
+  border-radius: 60px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.result {
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 50px;
+}
+
+.score {
+  margin-top: 60px;
+}
+
+.reset-score-button {
+  background-color: white;
+  border: none;
+  font-size: 15px;
+  padding: 8px 15px;
+  cursor: pointer;
+}
+body { width: min(440px, 92%); margin: 8vh auto; }
+.move-icon { font-size: clamp(32px, 7vw, 48px); }
+.move-button { width: min(27vw, 120px); height: min(27vw, 120px); margin-right: 1%; }
+.reset-score-button { min-height: 44px; }
+button:focus-visible { outline: 3px solid #c6b6ff; outline-offset: 2px; }
+
+@media (max-height: 550px) {
+  body { margin-block: 14px; }
+  .title { font-size: 24px; }
+  .result, .score { margin-block: 14px; }
+}

@@ -8,7 +8,7 @@ let fil = (params.get('lang') || localStorage.language) === 'fil'
 let selected = Number(params.get('city') || localStorage.city || 0)
 let view = params.get('view') || location.hash.slice(1) || 'overview'
 let data, report, version = 0, span = 24, days = 1, layer = 'temperature'
-let zoom = 1, dx = 0, dy = 0, drag, terrain, busy = false
+let zoom = 1, dx = 0, dy = 0, drag, terrain, busy = false, pending3D = false
 const labels = {
   overview:['Overview','Ngayon'], trends:['Trends','Kasaysayan'], alerts:['Alerts','Mga alerto'],
   accuracy:['Accuracy','Katumpakan'], skip:['Skip to weather','Pumunta sa panahon'],
@@ -63,8 +63,8 @@ function stale(time) { return !time || Math.abs(Date.now()-Date.parse(time)) > 3
 // Translate a WMO condition code and choose its matching day or night symbol.
 function condition(code, day) {
   const phase = day ? 'day' : 'night'
-  if (code < 2) return ['clear','clear-'+phase]
-  if (code === 2) return ['partly','partly-cloudy-'+phase]
+  if (code === 0) return ['clear','clear-'+phase]
+  if (code <= 2) return ['partly','partly-cloudy-'+phase]
   if (code === 3) return ['overcast','overcast']
   if (code < 50) return ['fog','fog']
   if (code < 60) return ['drizzle','drizzle']
@@ -76,7 +76,7 @@ function condition(code, day) {
 // Show a static symbol so reduced motion works in every browser.
 function symbol(code, day) {
   const [key,file] = condition(code, day)
-  return `<img alt="${t(key)}" src="assets/${file}.svg">`
+  return `<img width="36" height="36" loading="lazy" alt="${t(key)}" src="assets/${file}.svg">`
 }
 
 // Show current readings and the actual valid time.
@@ -102,20 +102,22 @@ function readings() {
 // Build a smooth curve with no overshoot between adjacent readings.
 function plot(values, color, id, bars=false) {
   const min = Math.min(...values), max = Math.max(...values)
+  const middle = (min+max)/2, spread = Math.max(3,max-min)
   const width = 800/values.length
+  const radius=4*800/Math.max(260,$('#panel').clientWidth-40)
   let path = '', dots = '', guides = ''
   for (const [i,val] of values.entries()) {
     const x = (i+.5)*width
-    const y = max===min ? 51 : 83-(val-min)/(max-min)*64
+    const y = 51-(val-middle)/spread*64
     if (bars) {
       dots += `<rect x="${x-width*.18}" y="${98-val/(max||1)*84}" width="${width*.36}" height="${val/(max||1)*84}" rx="4" fill="${color}"/>`
       continue
     }
     const prev = values[i-1]
-    const py = max===min ? 51 : 83-(prev-min)/(max-min)*64
+    const py = 51-(prev-middle)/spread*64
     path += i ? ` C${x-width*.5} ${py} ${x-width*.5} ${y} ${x} ${y}` : `M${x} ${y}`
     guides += `<path d="M${x} 0V108" stroke="#ffffff17" stroke-dasharray="3 5"/>`
-    dots += `<circle cx="${x}" cy="${y}" r="5" fill="#14202e" stroke="${color}" stroke-width="2.5"/>`
+    dots += `<ellipse cx="${x}" cy="${y}" rx="${radius}" ry="${id==='hist'?8:5}" vector-effect="non-scaling-stroke" fill="#14202e" stroke="${color}" stroke-width="2.5"/>`
   }
   return `<svg class="plot" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".32"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
@@ -144,11 +146,11 @@ function outlook() {
   const count = $('#panel').clientWidth < 490 ? 6 : 8
   let times='', temps='', rain='', values=[]
   for (let i=0; i<count; i++) {
-    const n = Math.round(i*(span-1)/(count-1))+1
+    const n = (i+1)*span/count
     const [temp,chance,code,day] = report.hours[n-1]
     values.push(temp)
     times += `<div>${hour(n,span>24)}${symbol(code,day)}</div>`
-    temps += `<b>${Math.round(temp)}°</b>`
+    temps += `<b>${temp.toFixed(1)}°</b>`
     rain += `<span>${icon('waterdrop')}${chance}%</span>`
   }
   return `<div class="forecast">
@@ -189,14 +191,14 @@ function alerts() {
   for (const [key,name,limit,unit] of signals) {
     const v = report.alerts[key], high = v>=limit
     if (high && !old) count++
-    const status = old ? tr('Outdated','Luma na') : high ? tr('Elevated','Mataas') : tr('Below threshold','Mababa sa hangganan')
+    const status = old ? tr('Outdated','Luma na') : high ? tr('Elevated','Mataas') : tr('Below threshold','Di umabot sa limitasyon')
     html+=`<div class="signal"><b>${t(name)}</b><span>${v} ${unit}</span><strong class="${old||high?'warning':''}">${status}</strong></div>`
   }
   const state = stale(data.health.updated)?'unknown':data.health.cyclone
   if (state==='bulletin') count++
   const text = state==='none'?tr('No active cyclone in PAR','Walang aktibong bagyo sa PAR'):
     state==='bulletin'?tr('Check active bulletin','Tingnan ang babala'):tr('Status unavailable','Walang bagong ulat')
-  html+=`<a class="signal" href="${stormUrl}"><b>${t('cyclone')}</b><strong class="${state==='none'?'':'warning'}">${text} ↗</strong></a>`
+  html+=`<a class="signal" href="${stormUrl}"><b>${t('cyclone')}</b><strong class="${state==='none'?'':'warning'}">${text} ${icon("arrow-right-up")}</strong></a>`
   return {count,html:html+`<p class="note">${tr('Local checks for the next 24 hours flag rain ≥10 mm/h, wind ≥40 km/h or ≥60 mm of rain in a day. Rain alone cannot predict flooding. Check PAGASA for typhoon warnings.','Sa susunod na 24 oras, may alerto sa ulan na ≥10 mm/oras, hangin na ≥40 km/oras o ulan na ≥60 mm sa isang araw. Kulang ang datos ng ulan para matiyak ang pagbaha. Tingnan ang PAGASA para sa mga babala.')}</p>`}
 }
 
@@ -204,7 +206,7 @@ function alerts() {
 function accuracy() {
   let rows=''
   for (const m of data.scores) rows+=`<tr><th>${m.hours}h</th><td>${m.mae.toFixed(2)}°</td><td>${m.baseMae.toFixed(2)}°</td><td>${m.brier.toFixed(3)}</td><td>${m.baseBrier.toFixed(3)}</td></tr>`
-  return `<table><thead><tr><th></th><th colspan="2">${tr('Temp. error','Mali sa init')} (°C)</th><th colspan="2">${tr('Rain','Ulan')} · Brier</th></tr>
+  return `<table><thead><tr><th></th><th colspan="2">${tr('Temp. error','Agwat ng temperatura')} (°C)</th><th colspan="2">${tr('Rain','Ulan')} · Brier</th></tr>
     <tr><th>${tr('Lead','Oras')}</th><th>ML</th><th>Base</th><th>ML</th><th>Base</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="note">${tr('Lower scores are better. The baseline repeats the weather at forecast time. Tested against ERA5 estimates in 10 Philippine cities, July–September 2026.','Mas mabuti ang mababang marka. Inuulit ng batayan ang lagay ng panahon sa oras ng pagtaya. Sinuri gamit ang ERA5 sa 10 lungsod, Hulyo–Setyembre 2026.')}</p>
     <button id="method">${tr('How we tested','Paraan ng pagsusuri')}${icon('alt-arrow-right')}</button>`
@@ -216,7 +218,7 @@ function panels() {
   const signals=alerts()
   let links=''
   for (const [id,name] of Object.entries(tabs))
-    links+=`<a href="#${id}" ${id===view?'aria-current="page"':''}>${icon(name)}${t(id)}${id==='alerts'&&signals.count?`<em>${signals.count}</em>`:''}</a>`
+    links+=`<a href="?view=${id}" ${id===view?'aria-current="page"':''}>${icon(name)}${t(id)}${id==='alerts'&&signals.count?`<em>${signals.count}</em>`:''}</a>`
   $('nav').innerHTML=links
   let heading = t(view), buttons='', body
   if (view==='overview') {
@@ -298,16 +300,16 @@ function drawMap() {
   if (!data || !report) return
   const map=$('#map'), w=map.clientWidth, h=map.clientHeight
   const tilt=terrain?.tilt||1
-  const unit=Math.min(h/(5.98*tilt),w/4.35)*zoom
-  const [cx,cy]=project(12.15,122.1)
+  const unit=Math.min(h/(6.28*tilt),w/4.35)*zoom
+  const [cx,cy]=project(12.9,122.1)
   const left=w/2-cx*unit+dx, top=h/2-cy*unit*tilt+dy
   const image=terrain?.canvas || $('#relief')
   Object.assign(image.style,{width:unit*9+'px',height:unit*9*tilt+'px',left:left+'px',top:top+'px'})
   const boxes=[[0,0,175,70],[w-165,0,w,70],[w-70,h-182,w,h],[0,h-28,146,h]]
   let html=''
-  const ids=new Set([selected,3,0,4,1,2,6,7,9,11,10,5,8,12,...data.places.keys()])
+  const ids=new Set([selected,0,1,2,3,4,6,7,11,9,10,5,8,12,...data.places.keys()])
   for (const id of ids) {
-    if (id>12 && id!==selected && zoom<1.3) continue
+    if (id!==selected && zoom<1.3 && (id>12 || boxes.length>=(w<480?18:22))) continue
     const p=data.places[id]
     if (!p.current || (id!==selected && stale(p.time))) continue
     const [u,v]=project(p.lat,p.lon)
@@ -315,22 +317,39 @@ function drawMap() {
     if(x<0||x>w||y<0||y>h) continue
     const name=p.city.replace(/ City$/,'')
     const value=measurement(p)
-    const length=Math.max(76,Math.max(name.length*7.4,value.length*7+28)+18)
-    const above=y>68
-    const x0=Math.max(5,Math.min(w-length-5,x-length/2)), y0=above?y-60:y+9
-    let overlaps=false
-    for(const [a,b,c,d] of boxes)
-      if(x0<c+5&&x0+length>a-5&&y0<d+6&&y0+52>b-6) overlaps=true
-    if(overlaps && id!==selected) continue
-    boxes.push([x0,y0,x0+length,y0+52])
+    const length=Math.max(76,Math.max(name.length*7.4,value.length*8+28)+18)
+    const west=x<w*.49
+    const sideways=[x+(west?-length-12:12),y-26]
+    const mid=Math.max(6,Math.min(w-length-6,x-length/2))
+    const up=[mid,y-60], down=[mid,y+9]
+    const choices=w>490&&zoom===1?[sideways,up,down]:[up,down,sideways]
+    let slot
+    for(const [sx,sy] of choices) {
+      if(sx<4||sx+length>w-4||sy<4||sy+52>h-4) continue
+      let overlaps=false
+      for(const [a,b,c,d] of boxes)
+        if(sx<c+4&&sx+length>a-4&&sy<d+4&&sy+52>b-4) overlaps=true
+      if(!overlaps) {slot=[sx,sy];break}
+    }
+    if(!slot && id!==selected) continue
+    const [x0,y0]=slot||[mid,Math.min(h-58,Math.max(76,y-60))]
+    boxes.push([x0,y0,x0+length,y0+52],[x-4,y-4,x+4,y+4])
     html+=`<button class="pin" data-city="${id}" aria-pressed="${id===selected}" style="top:${y0}px;left:${x0}px;width:${length}px">
       <span>${name}</span><b>${symbol(p.current[3],p.current[6])}${value}</b><i style="left:${x-x0}px;top:${y-y0}px"></i></button>`
   }
+  const focus=$('#places :focus')?.dataset.city
   $('#places').innerHTML=html
+  if(focus) $('#places [data-city="'+focus+'"]')?.focus({preventScroll:true})
   let sea=''
   for(const [name,lat,lon] of [['West Philippine Sea',14.3,116.7],['Philippine Sea',15.5,127.2],['Sulu Sea',8,119.6]]) {
     const [u,v]=project(lat,lon)
-    sea+=`<span style="left:${left+u*unit}px;top:${top+v*unit*tilt}px">${name}</span>`
+    const x=left+u*unit, y=top+v*unit*tilt
+    if(x<54||x>w-54||y<36||y>h-36) continue
+    let covered=false
+    for(const [a,b,c,d] of boxes)
+      if(x-50<c&&x+50>a&&y-20<d&&y+20>b) covered=true
+    if(covered) continue
+    sea+=`<span style="left:${x}px;top:${y}px">${name}</span>`
   }
   $('#labels').innerHTML=sea
   $('#out').disabled=zoom<=1
@@ -340,13 +359,17 @@ function drawMap() {
 // Keep the selected city in view at high zoom.
 function centerMap() {
   dx=dy=0
+  const tilt=terrain?.tilt||1, map=$('#map'), p=data?.places[selected]
+  if(!p) return
+  const unit=Math.min(map.clientHeight/(6.28*tilt),map.clientWidth/4.35)*zoom
+  const [cx,cy]=project(12.9,122.1)
+  const [u,v]=project(p.lat,p.lon)
   if(zoom>1) {
-    const tilt=terrain?.tilt||1, map=$('#map')
-    const unit=Math.min(map.clientHeight/(5.98*tilt),map.clientWidth/4.35)*zoom
-    const [cx,cy]=project(12.15,122.1), p=data.places[selected]
-    const [u,v]=project(p.lat,p.lon)
     dx=(cx-u)*unit
     dy=(cy-v)*unit*tilt
+  } else {
+    const y=map.clientHeight/2+(v-cy)*unit*tilt
+    dy=gsap.utils.clamp(84,map.clientHeight-40,y)-y
   }
   drawMap()
 }
@@ -360,6 +383,7 @@ function scaleMap(factor) {
 
 // Return to the flat map if the device loses GPU support.
 function flatMap() {
+  pending3D=false
   terrain?.dispose()
   terrain=null
   $('#relief').hidden=false
@@ -371,22 +395,32 @@ function flatMap() {
 // Load the optional WebGL module only after the visitor requests it.
 async function depthMap() {
   if (busy || terrain) return
-  busy=true
+  busy=pending3D=true
   $('#depth').disabled=true
+  $('#depth').setAttribute('aria-busy','true')
+  $('#depth').textContent='…'
+  $('#depth').setAttribute('aria-label',tr('Loading 3D terrain','Inihahanda ang 3D na mapa'))
   try {
     const module=await import('./terrain.js')
-    terrain=await module.createTerrain(flatMap)
+    if(!pending3D) return
+    const scene=await module.createTerrain(flatMap)
+    if(!pending3D) { scene.dispose(); return }
+    terrain=scene
     $('#atlas').prepend(terrain.canvas)
     $('#relief').hidden=true
     $('#flat').setAttribute('aria-pressed','false')
     $('#depth').setAttribute('aria-pressed','true')
     centerMap()
   } catch {
+    if(!pending3D) return
     flatMap()
     dialog('3D',tr('3D terrain needs WebGL 2. The 2D map is still available.','Kailangan ng WebGL 2 para sa 3D. Maaari pa ring gamitin ang 2D.'))
   } finally {
     $('#depth').disabled=false
-    busy=false
+    $('#depth').removeAttribute('aria-busy')
+    $('#depth').removeAttribute('aria-label')
+    $('#depth').textContent='3D'
+    busy=pending3D=false
   }
 }
 
@@ -414,7 +448,8 @@ function moveDrag(e) {
   const extent=Math.min(map.clientHeight,map.clientWidth)*zoom*.46
   dx=gsap.utils.clamp(-extent,extent,e.clientX-drag.x)
   dy=gsap.utils.clamp(-extent,extent,e.clientY-drag.y)
-  drawMap()
+  cancelAnimationFrame(drag.frame)
+  drag.frame=requestAnimationFrame(drawMap)
 }
 
 // Stop panning when the finger or mouse leaves the map.
@@ -429,11 +464,12 @@ function message(text='') {
 // Make the freshness status visible on every view.
 function freshness() {
   const time=data.health.updated, old=stale(report.time)||stale(time)
+  const delayed=data.health.missing.includes(data.places[selected].city)
   const status=old?tr('Outdated','Luma na'):tr('Updated','Na-update')
   const stamp=format(time,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true})
-  $('#updated').innerHTML=`<i class="${old?'late':''}"></i>${status} ${stamp} PHT`
+  $('#updated').innerHTML=`<i class="${old||delayed||data.health.cyclone==='unknown'?'late':''}"></i>${status} ${stamp} PHT`
   if (old) message(tr('Saved weather is over 3 hours old. Check PAGASA before making plans.','Mahigit 3 oras na ang datos. Tingnan ang PAGASA bago magplano.'))
-  else if(data.health.missing.includes(data.places[selected].city)) message(tr('Refresh delayed for this city. Showing the last report.','Naantala ang datos. Huling ulat ang ipinapakita.'))
+  else if(delayed) message(tr('Refresh delayed for this city. Showing the last report.','Naantala ang datos. Huling ulat ang ipinapakita.'))
   else message()
 }
 
@@ -442,17 +478,20 @@ function render() {
   document.documentElement.lang=fil?'fil':'en'
   document.title='Amihan · '+tr('Philippine weather','Panahon sa Pilipinas')
   $('.skip').textContent=t('skip')
+  $('.search label').title=t('search')
   $('#lang span').textContent=fil?'FIL':'EN'
   $('#lang').title=tr('Filipino','English')
   $('#lang').setAttribute('aria-label',$('#lang').title)
-  $('#query').placeholder=t('search')
+  $('.search label span').textContent=tr('Search','Hanapin')
+  $('#query').placeholder=tr('city or province','ang lungsod o lalawigan')
   $('#query').setAttribute('aria-label',t('search'))
   $('#layer').setAttribute('aria-label',tr('Map layer','Datos sa mapa'))
   let opts=''
   for(const key of ['temperature','rain','humidity','wind','pressure']) opts+=`<option value="${key}">${t(key)}</option>`
   $('#layer').innerHTML=opts
   $('#layer').value=layer
-  control('expand','full-screen','full')
+  const full=$('#map').classList.contains('expanded')
+  control('expand',full?'close':'full-screen',full?'close':'full')
   control('reset','gps')
   control('in','add')
   control('out','minus')
@@ -460,6 +499,8 @@ function render() {
   $('#notice').innerHTML=tr('This is not an official forecast. Follow <a href="'+pagasa+'">PAGASA</a> for official warnings.','Hindi ito opisyal na taya. Sundin ang mga babala ng <a href="'+pagasa+'">PAGASA</a>.')
   $('#sources').textContent=t('sources')
   $('#dashboard').hidden=false
+  $('main').classList.remove('loading')
+  $('#lang').disabled=false
   freshness()
   readings()
   panels()
@@ -471,8 +512,8 @@ function animatePanel(first=false) {
   if(motion.matches) return
   const tl=gsap.timeline({defaults:{duration:.32,ease:'power2.out',overwrite:'auto',clearProps:'transform,opacity'}})
   if(first) tl.from(['#reading','#details'],{opacity:.35,y:6,stagger:.04})
-  tl.from('#chart',{opacity:.5,y:4},first?.1:0)
-  const points=gsap.utils.toArray('.plot circle')
+  tl.from('#chart',{opacity:.5,y:4},first ? .1 : 0)
+  const points=gsap.utils.toArray('.plot ellipse')
   if(points.length) tl.from(points,{opacity:0,stagger:{amount:.18}},'<')
 }
 
@@ -494,18 +535,26 @@ async function refresh(id=selected, reload=true) {
       while(id<next.places.length&&!next.places[id].current) id++
     }
     const detail=await load(id)
+    if(detail.time!==next.places[id].time) throw Error('Snapshot changing')
     if(token!==version) return
     const first=!report, changed=selected!==id
+    if(!first&&!changed&&report.time===detail.time&&data.health.updated===next.health.updated) {
+      freshness()
+      if(stale(report.time)) panels()
+      return
+    }
     selected=id
     localStorage.city=id
     data=next
     report=detail
     render()
-    if(first||changed) animatePanel(true)
+    if(changed || (first && document.documentElement.classList.contains('m-enter'))) animatePanel(true)
+    document.documentElement.classList.remove('m-enter')
     if(first && params.get('map')==='3d') await depthMap()
     window.__ready=true
   } catch {
     if(token!==version) return
+    if(report && stale(report.time)) { freshness(); panels(); return }
     if(report) freshness()
     message(report?tr('Could not load new data. Showing the last saved report.','Hindi makuha ang bagong datos. Huling ulat ang ipinapakita.'):
       tr('Weather data unavailable. Check the update job or reload.','Walang datos. Tingnan ang iskedyul ng pag-update o i-reload ang pahina.'))
@@ -581,9 +630,10 @@ function click(event) {
 
 // Rebuild only the panel on navigation.
 function navigate() {
-  view=location.hash.slice(1)
+  view=new URLSearchParams(location.search).get('view')||'overview'
   if(!report) return
   panels()
+  drawMap()
   animatePanel()
 }
 
@@ -603,7 +653,16 @@ $('#query').addEventListener('input',search)
 $('#query').addEventListener('click',search)
 document.addEventListener('click',click)
 document.addEventListener('keydown',keyboard)
-window.addEventListener('hashchange',navigate)
+// Update the local view without reloading the map.
+$('nav').onclick=e=>{
+  const a=e.target.closest('a')
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return
+  e.preventDefault()
+  history.pushState(null,'',a.href)
+  navigate()
+  $('nav [aria-current]').focus({preventScroll:true})
+}
+window.addEventListener('popstate',navigate)
 window.addEventListener('resize',resize)
 document.addEventListener('visibilitychange',poll)
 $('#panel').onclick=panelAction

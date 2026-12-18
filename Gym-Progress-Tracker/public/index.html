@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Liftrook | Workout tracker</title>
+  <meta name="description" content="Log your sets, time your rest and track strength and body measurements offline.">
+  <meta property="og:title" content="Liftrook">
+  <meta property="og:description" content="Your personal workout log">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/barbell.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/figtree.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/check.css">
+  <script defer src="/gsap.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header><div class="wrap bar">
+    <button data-act="Workout" class="brand" aria-label="Liftrook home">
+      <svg viewBox="0 0 42 32" aria-hidden="true"><path d="M0 28 11 4h8L8 28zm12 0L23 4h8L20 28zm12 0 8-17h8l-8 17z"/></svg>Liftrook
+    </button>
+    <nav aria-label="Main"></nav>
+    <div id="tools"></div>
+  </div></header>
+  <main class="wrap" id="main" tabindex="-1"></main>
+  <dialog aria-labelledby="caption"></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Turn on JavaScript to use the workout log.</noscript>
+</body>
+</html>

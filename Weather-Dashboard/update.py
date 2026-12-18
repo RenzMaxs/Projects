@@ -105,7 +105,7 @@ def forecast(data, model):
 
 # Save city data and predictions together so interrupted jobs can resume.
 def refresh(db, model):
-    checked = datetime.now(PH).isoformat(timespec='seconds')
+    checked = datetime.now(PH).isoformat()
     with ThreadPoolExecutor(3) as pool:
         storm = pool.submit(cyclone)
         for result in pool.map(batch, range(0, len(CITIES), 10)):
@@ -166,7 +166,8 @@ def main():
 
 
 # Keep serving the last saved weather through network outages.
-def loop():
+def loop(delay=0):
+    time.sleep(delay)
     while True:
         started = time.monotonic()
         try:

@@ -1,0 +1,511 @@
+/* =====================================================
+   QUINTET - style.css
+   Styles index.html. Also styles the parts that script.js builds
+   (menu links, person sections) and the classes it adds:
+   .in (scroll reveal), .missing (photo fallback), .open (mobile menu).
+   ===================================================== */
+
+/* 1) COLORS AND FONTS - change the look here */
+:root {
+  --space: #050716; /* page background */
+  --purple: #7c3aed; /* nebula and glow */
+  --gold: #ffd27a; /* glowing accent */
+  --text: #e8ebff;
+  --muted: #a9b0d6;
+  --head: "Syncopate", "Segoe UI", Arial, sans-serif;
+  --body: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+/* 2) BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+} /* smooth scroll for nav links */
+body {
+  background: var(--space);
+  color: var(--text);
+  font: 400 1rem/1.65 var(--body);
+  overflow-x: clip;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 3) SPACE BACKGROUND: stars (canvas), nebula and a slow planet */
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+}
+.nebula {
+  position: fixed;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      40% 35% at 20% 25%,
+      rgba(124, 58, 237, 0.38),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 80% 60%,
+      rgba(43, 76, 255, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 30% at 50% 95%,
+      rgba(192, 76, 255, 0.25),
+      transparent 70%
+    );
+  animation: breathe 40s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.12) rotate(6deg);
+  }
+}
+.planet {
+  position: fixed;
+  right: -90px;
+  bottom: -90px;
+  width: clamp(180px, 28vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.75;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #a98bff,
+    #4a22b5 50%,
+    #120a3a 85%
+  );
+  box-shadow:
+    inset -28px -28px 60px rgba(0, 0, 0, 0.65),
+    0 0 70px rgba(124, 58, 237, 0.4);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.planet::after {
+  content: "";
+  position: absolute;
+  inset: -20% -50%;
+  border: 5px solid rgba(255, 210, 122, 0.35);
+  border-radius: 50%;
+  transform: rotateX(74deg) rotate(-14deg);
+} /* planet ring */
+@keyframes drift {
+  to {
+    translate: -16px -24px;
+  }
+}
+
+/* 4) NAVIGATION (menu links are made by script.js) */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 56px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 0 80px 0 16px; /* right space keeps the links away from the logo */
+  background: rgba(5, 7, 22, 0.72);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.menu {
+  display: flex;
+  gap: 4px;
+}
+.menu a {
+  padding: 6px 12px;
+  border-radius: 99px;
+  text-decoration: none;
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.menu a:hover {
+  color: var(--space);
+  background: var(--gold);
+}
+.burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.burger span {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* 5) LOGO (fixed top right) */
+.logo {
+  position: fixed;
+  top: 8px;
+  right: 14px;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.logo-fb {
+  display: none;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  color: #1a1450;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
+  font: 700 1.1rem var(--head);
+}
+.logo.missing img {
+  display: none;
+}
+.logo.missing .logo-fb {
+  display: grid;
+}
+
+/* 6) 3D TILT: script.js sets --rx and --ry while you move the mouse or finger */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  touch-action: pan-y;
+}
+
+/* 7) GROUP PHOTO + QUINTET TEXT */
+.hero {
+  padding: 78px 16px 30px;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+.stage {
+  width: min(100%, 96vh);
+  min-width: 0;
+  text-align: center;
+}
+.group {
+  position: relative;
+  aspect-ratio: 13/9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1450, #3a1a7a);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 30px 80px rgba(124, 58, 237, 0.45);
+}
+.group img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.group.missing img {
+  display: none;
+}
+.group.missing::after {
+  content: "The Quintets";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--muted);
+}
+.title {
+  margin-top: 18px;
+  font: 700 clamp(2rem, 11vw, 8rem)/1 var(--head);
+  letter-spacing: 0.04em;
+  color: #fff;
+  transform: translateZ(70px); /* floats in front of the photo */
+  text-shadow:
+    0 1px 0 #cbb8ff,
+    0 2px 0 #a78bfa,
+    0 3px 0 #8b5cf6,
+    0 4px 0 #7c3aed,
+    0 5px 0 #6d28d9,
+    0 6px 0 #5b21b6,
+    0 7px 0 #4c1d95,
+    0 8px 18px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 210, 122, 0.55),
+    0 0 90px rgba(124, 58, 237, 0.8);
+}
+
+/* 8) ABOUT US */
+.about {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+.about h2 {
+  font: 700 clamp(1.4rem, 4vw, 2.2rem)/1.2 var(--head);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-shadow: 0 0 22px rgba(255, 210, 122, 0.5);
+}
+.about p {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+}
+
+/* 9) PEOPLE SECTIONS (built by script.js). Even sections flip left/right on desktop. */
+.person {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+.person:nth-child(even) {
+  grid-template-columns: 1fr minmax(240px, 340px);
+}
+.person:nth-child(even) .card {
+  order: 2;
+}
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #2a1d78, #10103a);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 50px rgba(124, 58, 237, 0.35);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.initial {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font: 700 6rem var(--head);
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255, 210, 122, 0.6);
+}
+.photo.missing img {
+  display: none;
+}
+.photo.missing .initial {
+  display: grid;
+}
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 122%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(255, 210, 122, 0.45);
+  border-radius: 50%;
+  transform: translate(-0%, -0%) translateZ(-40px);
+  animation: spin 26s linear infinite;
+}
+.orbit i {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
+  box-shadow: 0 0 14px var(--gold);
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  padding: 8px 22px;
+  border-radius: 99px;
+  white-space: nowrap;
+  transform: translateX(-50%) translateZ(80px); /* the name tag floats in front like a planet */
+  background: rgba(14, 12, 51, 0.88);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 22px rgba(255, 210, 122, 0.4);
+  font: 600 1rem var(--body);
+  animation: bob 5s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    translate: 0 -8px;
+  }
+}
+.info h2 {
+  font: 600 clamp(1.7rem, 4vw, 2.5rem)/1.15 var(--body);
+}
+.bio {
+  margin: 10px 0 6px;
+  color: var(--muted);
+}
+.info h3 {
+  margin: 20px 0 8px;
+  font: 600 0.95rem var(--body);
+  color: var(--gold);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips li {
+  padding: 4px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  background: rgba(124, 58, 237, 0.18);
+}
+.dots li {
+  position: relative;
+  margin: 3px 0;
+  padding-left: 22px;
+}
+.dots li::before {
+  content: "\2726";
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  font-size: 0.8em;
+  color: var(--gold);
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+
+/* 10) SCROLL REVEAL: sections swing up into view when script.js adds .in */
+.reveal {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(24deg) translateY(70px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.9s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 11) TABLET AND PHONE */
+@media (max-width: 980px) {
+  .burger {
+    display: flex;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 56px;
+    max-height: calc(100dvh - 56px);
+    overflow: auto;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 10px 16px 16px;
+    background: rgba(5, 7, 22, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .menu.open {
+    display: flex;
+  }
+}
+@media (max-width: 760px) {
+  .person,
+  .person:nth-child(even) {
+    grid-template-columns: 1fr;
+    padding: 56px 18px;
+  }
+  .person:nth-child(even) .card {
+    order: 0;
+  }
+  .card {
+    width: min(100%, 280px);
+    margin: 0 auto 18px;
+  }
+  .orbit {
+    width: 120%;
+  }
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .planet {
+    opacity: 0.5;
+  }
+}
+
+/* 12) REDUCED MOTION: turn off movement for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  [data-tilt] {
+    transform: none;
+  }
+}
+
+html { overflow-x: clip; }
+.hero, .person { grid-template-columns: minmax(0, 1fr); }
+.info { overflow-wrap: anywhere; min-width: 0; }
+.menu a { min-height: 44px; }

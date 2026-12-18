@@ -1,0 +1,47 @@
+@font-face{font-family:Barlow;src:url(../../assets/fonts/barlow-condensed-800.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:DM;src:url(../../assets/fonts/dm-sans-400.ttf);font-display:swap}
+:root{color-scheme:dark;--bg:#100e1b;--paper:#fff3dc;--line:#504051;--mint:#88f1df;--orange:#ff916d;--panel:#211b2c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#352237,var(--bg) 72%);color:var(--paper);font:1rem/1.4 DM,sans-serif;min-height:100vh}
+main{width:min(900px,92%);margin:auto;padding:18px 0 30px}
+header,.match-bar,.controls,.pad{display:flex;align-items:center;justify-content:space-between;gap:10px}
+a{color:var(--paper);text-underline-offset:4px}
+button{border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--paper);padding:8px 14px;min-height:44px;cursor:pointer;font:inherit;touch-action:manipulation}
+button:hover,button[aria-pressed=true]{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+h1{font:800 clamp(3rem,9vw,6.7rem)/.94 Barlow,sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:20px 0}
+h1 em{color:var(--orange)}
+.cabinet{border:2px solid var(--line);background:var(--panel);box-shadow:0 10px 36px #0006;overflow:hidden;border-radius:5px}
+.hud{display:grid;grid-template-columns:1fr 3rem 1fr;gap:14px;align-items:center;padding:10px 16px;background:#171320}
+.hud>div:last-child{text-align:right}
+.hud span{font: .72rem monospace;color:#ded1cc;text-transform:uppercase}
+.hud b{color:var(--paper);font:800 1.2rem Barlow,sans-serif}
+.hud strong{text-align:center;font:800 2.2rem/1 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+meter{width:100%;height:9px;display:block;appearance:none;background:#413342;border:0;border-radius:0;margin-top:3px}
+meter::-webkit-meter-bar{background:#413342;border:0;border-radius:0;height:9px}
+meter::-webkit-meter-optimum-value{background:var(--mint)}
+meter::-moz-meter-bar{background:var(--mint)}
+#cpu-hp{transform:scaleX(-1)}
+#cpu-hp::-webkit-meter-optimum-value{background:var(--orange)}
+#cpu-hp::-moz-meter-bar{background:var(--orange)}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.match-bar{min-height:64px;border-bottom:1px solid var(--line)}
+#status{margin:8px 0}#start{background:var(--mint);color:var(--bg);font-weight:bold;border:0;white-space:nowrap}
+.controls{margin-top:15px}.pad{gap:5px}.pad button{touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button[data-down]{background:var(--mint);color:var(--bg)}
+kbd{font:.75em monospace;opacity:.8}.tip{font-size:.85rem;color:#d0bdcd;margin:12px 0 0}
+@media(max-width:620px){main{width:94%}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.pad button{padding:5px 1px;font-size:.82rem}.pad kbd{display:block}.hud{gap:7px;padding:8px}.hud strong{font-size:1.8rem}.match-bar{font-size:.9rem}.tip{font-size:.8rem}}
+
+/* A sandboxed preview has an opaque origin, so use system fonts here. */
+.embedded :is(body,h1,.hud b,.hud strong) { font-family: system-ui, sans-serif; }
+.embedded header a, .embedded .tip { display: none; }
+/* Reserve room below the 384 × 188 canvas for both rows of controls. */
+.embedded main { padding: 8px 0; max-width: max(300px, 200dvh - 450px); }
+.embedded header { float: right; }
+.embedded h1 { font-size: clamp(18px,5vw,30px); margin: 4px 0 12px; }
+.embedded .cabinet { clear: both; }
+.embedded .hud :is(b,strong) { font-size: 1rem; }
+.embedded .controls { margin-top: 6px; }
+.embedded .pad button { padding-inline: 2px; }
+.embedded .match-bar { min-height: 54px; }
+.embedded #sound { padding: 4px 8px; font-size: 12px; }

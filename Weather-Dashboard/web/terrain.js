@@ -17,7 +17,7 @@ export async function createTerrain(onLost) {
   camera.position.set(0,-Math.sqrt(1-tilt*tilt)*2,2*tilt)
   camera.up.set(0,0,1)
   camera.lookAt(0,0,0)
-  const grid=mobile?320:544
+  const grid=mobile?224:384
   const plane=new THREE.PlaneGeometry(1,1,grid,grid)
   const material=new THREE.ShaderMaterial({
     uniforms:{atlas:{value:color},dem:{value:height},sun:{value:new THREE.Vector3(-.55,.5,.84).normalize()}},
