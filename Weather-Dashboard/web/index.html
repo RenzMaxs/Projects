@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amihan • Philippine weather</title>
+<meta name="description" content="Check current conditions, hourly rain chances, temperatures and local weather alerts across the Philippines.">
+<meta name="theme-color" content="#0c111a">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Amihan • Philippine weather">
+<meta property="og:description" content="Explore the Philippine weather map and check the next 72 hours.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/mayon.webp">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" href="assets/host.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#conditions" data-t="skip">Skip to weather</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#overview"><img src="assets/mark.svg" width="40" height="36" alt="">Amihan</a>
+    <nav></nav>
+    <div class="search">
+      <svg class="icon"><use href="assets/icons.svg#magnifier"/></svg>
+      <input type="search" id="query" autocomplete="off" placeholder="Search city or province" aria-label="Search city or province" aria-controls="results" aria-expanded="false" role="combobox">
+      <kbd>/</kbd>
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="lang"><svg class="icon"><use href="assets/icons.svg#global"/></svg><span>EN</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <p id="message" role="status">Loading weather…</p>
+  <section class="hero" data-enter id="dashboard" hidden>
+    <div class="column">
+      <div id="conditions" tabindex="-1">
+        <div id="reading" aria-live="polite"></div>
+        <div id="details"></div>
+      </div>
+      <div id="panel" class="panel"></div>
+    </div>
+    <div class="map app-frame" id="map" data-visual>
+      <div id="atlas">
+        <img src="assets/relief.webp" alt="" draggable="false" id="relief">
+        <div id="labels"></div>
+        <div id="places"></div>
+      </div>
+      <div class="layer">
+        <svg class="icon"><use href="assets/icons.svg#layers"/></svg>
+        <select id="layer"></select>
+        <svg class="icon"><use href="assets/icons.svg#alt-arrow-down"/></svg>
+      </div>
+      <div id="modes"><button id="flat">2D</button><button id="depth">3D</button></div><button id="expand"></button>
+      <div class="zoom"><button id="in"></button><button id="out"></button></div>
+      <button id="reset"></button>
+      <a class="credits" href="#sources">Mapzen · USGS · NOAA</a>
+    </div>
+  </section>
+  <noscript>Enable JavaScript for the interactive weather map. <a href="https://www.pagasa.dost.gov.ph/">See PAGASA warnings</a></noscript>
+</main>
+<footer class="wrap">
+  <div id="notice">This is not an official forecast. Follow <a href="https://www.pagasa.dost.gov.ph/">PAGASA</a> for official warnings.</div>
+  <button id="sources"></button>
+  <a id="updated" href="health.html"></a>
+</footer>
+<dialog><div class="dialog-head"><h2></h2><button id="close"></button></div><div id="content"></div></dialog>
+</body>
+</html>
