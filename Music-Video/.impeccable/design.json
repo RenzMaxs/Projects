@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T08:34:46.657560+00:00",
+  "title": "Film preview",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night navy",
+        "canonical": "#101419",
+        "tonalRamp": [
+          "oklch(15% 0.002 254.1)",
+          "oklch(26% 0.005 254.1)",
+          "oklch(38% 0.008 254.1)",
+          "oklch(49% 0.010 254.1)",
+          "oklch(61% 0.012 254.1)",
+          "oklch(72% 0.012 254.1)",
+          "oklch(84% 0.011 254.1)",
+          "oklch(95% 0.003 254.1)"
+        ]
+      },
+      "lamp": {
+        "role": "primary",
+        "displayName": "Lamp amber",
+        "canonical": "#ffc187",
+        "tonalRamp": [
+          "oklch(15% 0.021 63.8)",
+          "oklch(26% 0.046 63.8)",
+          "oklch(38% 0.067 63.8)",
+          "oklch(49% 0.087 63.8)",
+          "oklch(61% 0.103 63.8)",
+          "oklch(72% 0.103 63.8)",
+          "oklch(84% 0.095 63.8)",
+          "oklch(95% 0.029 63.8)"
+        ]
+      },
+      "lamp-hover": {
+        "role": "primary",
+        "displayName": "Light amber",
+        "canonical": "#ffdbb6",
+        "tonalRamp": [
+          "oklch(15% 0.013 67.7)",
+          "oklch(26% 0.028 67.7)",
+          "oklch(38% 0.041 67.7)",
+          "oklch(49% 0.053 67.7)",
+          "oklch(61% 0.063 67.7)",
+          "oklch(72% 0.063 67.7)",
+          "oklch(84% 0.058 67.7)",
+          "oklch(95% 0.018 67.7)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm white",
+        "canonical": "#fff6e9",
+        "tonalRamp": [
+          "oklch(15% 0.004 77.3)",
+          "oklch(26% 0.009 77.3)",
+          "oklch(38% 0.013 77.3)",
+          "oklch(49% 0.017 77.3)",
+          "oklch(61% 0.020 77.3)",
+          "oklch(72% 0.020 77.3)",
+          "oklch(84% 0.018 77.3)",
+          "oklch(95% 0.006 77.3)"
+        ]
+      },
+      "time": {
+        "role": "neutral",
+        "displayName": "Clock gray",
+        "canonical": "#b3bac2",
+        "tonalRamp": [
+          "oklch(15% 0.003 251.6)",
+          "oklch(26% 0.006 251.6)",
+          "oklch(38% 0.009 251.6)",
+          "oklch(49% 0.012 251.6)",
+          "oklch(61% 0.014 251.6)",
+          "oklch(72% 0.014 251.6)",
+          "oklch(84% 0.013 251.6)",
+          "oklch(95% 0.004 251.6)"
+        ]
+      },
+      "current": {
+        "role": "neutral",
+        "displayName": "Warm charcoal",
+        "canonical": "#292728",
+        "tonalRamp": [
+          "oklch(15% 0.001 345.5)",
+          "oklch(26% 0.002 345.5)",
+          "oklch(38% 0.002 345.5)",
+          "oklch(49% 0.003 345.5)",
+          "oklch(61% 0.003 345.5)",
+          "oklch(72% 0.003 345.5)",
+          "oklch(84% 0.003 345.5)",
+          "oklch(95% 0.001 345.5)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Cool charcoal",
+        "canonical": "#252c34",
+        "tonalRamp": [
+          "oklch(15% 0.004 251.9)",
+          "oklch(26% 0.008 251.9)",
+          "oklch(38% 0.011 251.9)",
+          "oklch(49% 0.015 251.9)",
+          "oklch(61% 0.018 251.9)",
+          "oklch(72% 0.018 251.9)",
+          "oklch(84% 0.016 251.9)",
+          "oklch(95% 0.005 251.9)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Pale amber",
+        "canonical": "#ffce9c",
+        "tonalRamp": [
+          "oklch(15% 0.017 66.9)",
+          "oklch(26% 0.038 66.9)",
+          "oklch(38% 0.055 66.9)",
+          "oklch(49% 0.072 66.9)",
+          "oklch(61% 0.085 66.9)",
+          "oklch(72% 0.085 66.9)",
+          "oklch(84% 0.078 66.9)",
+          "oklch(95% 0.024 66.9)"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "canonical": "#c1c7cc",
+        "tonalRamp": [
+          "oklch(15% 0.002 242.9)",
+          "oklch(26% 0.004 242.9)",
+          "oklch(38% 0.006 242.9)",
+          "oklch(49% 0.008 242.9)",
+          "oklch(61% 0.010 242.9)",
+          "oklch(72% 0.010 242.9)",
+          "oklch(84% 0.009 242.9)",
+          "oklch(95% 0.003 242.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Preview heading"
+      },
+      "title-mobile": {
+        "displayName": "Title Mobile",
+        "purpose": "Compact heading"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Scene names"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status, timestamps and motion label"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button",
+        "value": "150ms",
+        "purpose": "Hover and press feedback"
+      },
+      {
+        "name": "icon-swap",
+        "value": "250ms ease-in-out",
+        "purpose": "Play and pause icon transition"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Play",
+      "kind": "button",
+      "refersTo": "play",
+      "description": "Start playback.",
+      "html": "<button class=\"ds-control\" aria-label=\"Play\"><svg width=\"22\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M6 3V21L21 12Z\"/></svg></button>",
+      "css": ".ds-control{font:16px UI,sans-serif;border:none;cursor:pointer;transition:background .15s,transform .15s}.ds-control:hover{transform:translateY(-1px)}.ds-control:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-control:is(:hover,:active){transform:none}.ds-control{transition:none}}.ds-control{display:grid;place-items:center;border-radius:50%;width:48px;height:48px;background:#ffc187;color:#101419}.ds-control:hover{background:#ffdbb6}.ds-control:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}.ds-control:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Seek",
+      "kind": "input",
+      "refersTo": "seek",
+      "description": "Scrub through the film.",
+      "html": "<input type=\"range\" class=\"ds-control\" aria-label=\"Seek\" value=\"28\">",
+      "css": ".ds-control{accent-color:#ffc187;color-scheme:dark;cursor:pointer;margin:0}.ds-control{height:44px;width:100%}.ds-control:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}.ds-control:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Scene jump",
+      "kind": "button",
+      "refersTo": "scene",
+      "description": "Jump to a scene start.",
+      "html": "<button class=\"ds-control\"><span>01</span>Dusk<time>0:00</time></button>",
+      "css": ".ds-control{font:16px UI,sans-serif;border:none;cursor:pointer;transition:background .15s,transform .15s}.ds-control:hover{transform:translateY(-1px)}.ds-control:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-control:is(:hover,:active){transform:none}.ds-control{transition:none}}.ds-control{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;min-height:52px;border-radius:8px;background:#101419;color:#fff6e9}.ds-control:hover{background:#252c34}.ds-control :is(span,time){color:#b3bac2;font-size:14px;font-variant-numeric:tabular-nums}.ds-control time{margin-left:auto}.ds-control:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}.ds-control:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Current scene",
+      "kind": "button",
+      "refersTo": "scene-current",
+      "description": "Jump to a scene start.",
+      "html": "<button class=\"ds-control\" aria-current=\"true\"><span>01</span>Dusk<time>0:00</time></button>",
+      "css": ".ds-control{font:16px UI,sans-serif;border:none;cursor:pointer;transition:background .15s,transform .15s}.ds-control:hover{transform:translateY(-1px)}.ds-control:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-control:is(:hover,:active){transform:none}.ds-control{transition:none}}.ds-control{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;min-height:52px;border-radius:8px;background:#101419;color:#fff6e9}.ds-control:hover{background:#252c34}.ds-control :is(span,time){color:#b3bac2;font-size:14px;font-variant-numeric:tabular-nums}.ds-control time{margin-left:auto}.ds-control[aria-current=true]{background:#292728;color:#ffc187}.ds-control[aria-current=true] :is(span,time){color:inherit}.ds-control:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}.ds-control:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Reduce motion",
+      "kind": "input",
+      "refersTo": "reduce",
+      "description": "Limit movement during preview.",
+      "html": "<label class=\"ds-label\"><input class=\"ds-control\" type=\"checkbox\">Reduce motion</label>",
+      "css": ".ds-control{accent-color:#ffc187;color-scheme:dark;cursor:pointer;margin:0}.ds-label{display:flex;align-items:center;gap:12px;min-height:44px;font:14px UI,sans-serif;color:#c1c7cc;background:#101419;cursor:pointer}.ds-control{width:18px;height:18px}.ds-control:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}.ds-control:disabled{opacity:.5;cursor:default}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The last lit window",
+    "overview": "A navy background lets the seven scenes hold the eye. A small pool of amber marks playback and the current scene.",
+    "keyCharacteristics": [
+      "Unobstructed film frame",
+      "Quiet controls",
+      "Aligned timestamps"
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the scene jumps available on mobile.",
+      "Do honor reduced motion in both the film preview and controls."
+    ],
+    "donts": [
+      "Don't cover the canvas with playback controls."
+    ]
+  }
+}

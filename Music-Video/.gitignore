@@ -1,0 +1,11 @@
+node_modules/
+input/*
+!input/.gitkeep
+output/
+.work/
+timing.local.json
+.taste-skill/
+.impeccable/review/
+
+/song.mp3
+/lyrics.txt

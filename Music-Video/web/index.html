@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151b">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Film preview</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/gsap.js"></script>
+<script type="module" src="/preview.js"></script>
+</head>
+<body>
+<main data-enter>
+<section class="stage" aria-label="Movie">
+<canvas width="1080" height="1920" aria-label="Animated confession"></canvas>
+<audio preload="auto"></audio>
+</section>
+<section class="panel" aria-label="Playback">
+<h1>Film preview</h1>
+<p id="meta" role="status">Preparing the film…</p>
+<div class="bar">
+<button id="play" aria-label="Play" class="t-icon-swap" data-state="a">
+<svg class="t-icon" data-icon="a" viewBox="0 0 24 24"><path d="M6 3V21L21 12Z"/></svg>
+<svg class="t-icon" data-icon="b" viewBox="0 0 24 24"><path d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg>
+</button>
+<input aria-label="Seek" id="seek" type="range" min="0" value="0" step="0.001">
+<output id="time">0:00</output>
+</div>
+<nav aria-label="Jump to scene"></nav>
+<label><input type="checkbox" id="reduce">Reduce motion</label>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "name": "confession-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "node src/main.js preview",
+    "render": "node src/main.js render",
+    "analyze": "node src/main.js analyze",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "gsap": "3.15.1",
+    "playwright": "1.66.1",
+    "three": "0.186.1"
+  }
+}

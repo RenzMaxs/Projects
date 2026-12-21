@@ -1,0 +1,12 @@
+{
+  "message": ["I keep finding excuses", "to talk to you.", "I like you."],
+  "scenes": [
+    {"id":"dusk","section":"pre-chorus","start":null,"end":null,"setting":"Park at dusk","action":"Hesitate over an unfinished draft","camera":"Push toward the phone","transition":"match","text":"I keep finding…"},
+    {"id":"music","section":"pre-chorus","start":null,"end":null,"setting":"Now playing","action":"Scroll the song lines","camera":"Fill the screen","transition":"swipe","text":"Music"},
+    {"id":"videos","section":"chorus","start":null,"end":null,"setting":"Video player","action":"Tap the document icon","camera":"Follow the equalizer","transition":"flash","text":"Videos"},
+    {"id":"doc","section":"chorus","start":null,"end":null,"setting":"The draft","action":"Finish the note and press Send","camera":"Move into the page","transition":"fold","text":"Doc"},
+    {"id":"chat","section":"chorus","start":null,"end":null,"setting":"Waiting for a reply","action":"Watch for the typing dots","camera":"Pull back and lower the phone","transition":"lower","text":"Chat"},
+    {"id":"night","section":"outro","start":null,"end":null,"setting":"Park at night","action":"Smile under the lights","camera":"Tilt toward the stars","transition":"dissolve","text":""},
+    {"id":"sky","section":"outro","start":null,"end":null,"setting":"One lit window","action":"Leave a handwritten dedication","camera":"Drift above the rooftops","transition":"fade","text":"this is for you"}
+  ]
+}

@@ -1,11 +1,13 @@
-const version = 'liftrook-4'
+const version = 'liftrook-5'
 const files = ['/', '/app.js','/model.js','/store.js','/icons.svg','/style.css','/check.css','/figtree.ttf',
-  '/gsap.min.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/barbell.webp','/muscles.webp']
+  '/gsap.min.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/barbell.webp','/barbell-phone.webp','/push.webp','/pull.webp','/legs.webp']
 
 // Download the entire interface before taking over.
 async function install() {
   const cache = await caches.open(version)
-  for (const path of files) await cache.add(new Request(path,{cache:'reload'}))
+  const requests = []
+  for (const path of files) requests.push(new Request(path,{cache:'reload'}))
+  await cache.addAll(requests)
 }
 
 // Remove obsolete app files while keeping workout data separate.

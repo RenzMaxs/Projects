@@ -1,0 +1,78 @@
+@font-face{font-family:UI;src:url(/ui.woff2);font-weight:100 900}
+@font-face{font-family:Ink;src:url(/ink.woff2);font-weight:500}
+@font-face{font-family:Serif;src:url(/serif.woff2);font-weight:500}
+*{box-sizing:border-box}
+body{margin:0;background:#101419;color:#fff6e9;font:16px UI, sans-serif;color-scheme:dark;accent-color:#ffc187}
+main{display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,120px);padding:32px;min-height:100svh}
+.stage{min-width:0}
+canvas{display:block;width:min(42vw,calc((100svh - 64px)*.5625));height:auto}
+.wide canvas{width:min(56vw,calc((100svh - 64px)*1.7778))}
+.panel{width:min(376px,42vw);flex-shrink:0}
+h1{font-weight:500;margin:0;font-size:32px;letter-spacing:-.03em}
+p{color:#bac0c7;margin:8px 0 20px;font-size:14px}
+.bar,button,label{display:flex;align-items:center;gap:12px}
+.bar{margin-bottom:24px;font-variant-numeric:tabular-nums}
+input{margin:0;cursor:pointer}
+input[type=range]{min-width:0;flex:1;height:44px}
+button{font:inherit;color:inherit;background:transparent;border:none;border-radius:8px;cursor:pointer;transition:background .15s,transform .15s}
+button:hover{background:#252c34;transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+#play{background:#ffc187;color:#101419;place-items:center;width:48px;height:48px;border-radius:50%}
+#play:hover{background:#ffdbb6}
+svg{width:22px;fill:currentColor}
+nav{border-block:1px solid #34383e;padding:8px 0}
+nav button{width:100%;min-height:52px;padding:0 12px;text-align:left}
+nav span,nav time,output{font-size:14px;color:#b3bac2;font-variant-numeric:tabular-nums}
+nav time{margin-left:auto}
+nav [aria-current=true]{background:#292728;color:#ffc187}
+nav [aria-current=true] span,nav [aria-current=true] time{color:inherit}
+label{cursor:pointer;margin-top:12px;color:#c1c7cc;min-height:44px;font-size:14px}
+#reduce{width:18px;height:18px}
+:focus-visible{outline:2px solid #ffce9c;outline-offset:4px}
+@media(max-width:760px){
+ main{padding:16px;flex-direction:column;gap:24px}
+ canvas{width:min(87vw,37svh)}
+ .wide canvas,.panel{width:min(100%,480px)}
+ .wide .stage{width:100%;display:grid;place-items:center}
+ h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover,button:active{transform:none}}
+:root {
+  --icon-swap-dur: 250ms;
+  --icon-swap-blur: 2px;
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: ease-in-out;
+}
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+}
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity   var(--icon-swap-dur) var(--icon-swap-ease),
+    filter    var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  /* No will-change: it would freeze each icon's raster at its 0.25 start
+     scale, so a large icon scales up blurry and pixelated. */
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-icon-swap .t-icon { transition: none !important; }
+}
+.wide canvas{max-width:100%}
+body:has(#reduce:checked) :is(button,.t-icon){transition:none}
+body:has(#reduce:checked) button:is(:hover,:active){transform:none}
+button:disabled,input:disabled{opacity:.5;cursor:default}

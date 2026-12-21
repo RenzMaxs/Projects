@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T03:57:57.673324Z",
+  "title": "Design System: Liftrook",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Bg",
+        "canonical": "#101113",
+        "tonalRamp": [
+          "oklch(15% 0.0011 264.5)",
+          "oklch(26% 0.0020 264.5)",
+          "oklch(38% 0.0029 264.5)",
+          "oklch(49% 0.0038 264.5)",
+          "oklch(61% 0.0044 264.5)",
+          "oklch(72% 0.0042 264.5)",
+          "oklch(84% 0.0024 264.5)",
+          "oklch(95% 0.0009 264.5)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#191a1d",
+        "tonalRamp": [
+          "oklch(15% 0.0015 271.1)",
+          "oklch(26% 0.0027 271.1)",
+          "oklch(38% 0.0039 271.1)",
+          "oklch(49% 0.0051 271.1)",
+          "oklch(61% 0.0060 271.1)",
+          "oklch(72% 0.0057 271.1)",
+          "oklch(84% 0.0033 271.1)",
+          "oklch(95% 0.0012 271.1)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#25262a",
+        "tonalRamp": [
+          "oklch(15% 0.0019 274.7)",
+          "oklch(26% 0.0034 274.7)",
+          "oklch(38% 0.0049 274.7)",
+          "oklch(49% 0.0064 274.7)",
+          "oklch(61% 0.0075 274.7)",
+          "oklch(72% 0.0071 274.7)",
+          "oklch(84% 0.0041 274.7)",
+          "oklch(95% 0.0015 274.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#2c2d31",
+        "tonalRamp": [
+          "oklch(15% 0.0018 274.7)",
+          "oklch(26% 0.0033 274.7)",
+          "oklch(38% 0.0048 274.7)",
+          "oklch(49% 0.0062 274.7)",
+          "oklch(61% 0.0073 274.7)",
+          "oklch(72% 0.0070 274.7)",
+          "oklch(84% 0.0040 274.7)",
+          "oklch(95% 0.0015 274.7)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f8f8f9",
+        "tonalRamp": [
+          "oklch(15% 0.0003 286.4)",
+          "oklch(26% 0.0006 286.4)",
+          "oklch(38% 0.0009 286.4)",
+          "oklch(49% 0.0011 286.4)",
+          "oklch(61% 0.0013 286.4)",
+          "oklch(72% 0.0013 286.4)",
+          "oklch(84% 0.0007 286.4)",
+          "oklch(95% 0.0003 286.4)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#aaabb4",
+        "tonalRamp": [
+          "oklch(15% 0.0032 281.0)",
+          "oklch(26% 0.0058 281.0)",
+          "oklch(38% 0.0084 281.0)",
+          "oklch(49% 0.0109 281.0)",
+          "oklch(61% 0.0129 281.0)",
+          "oklch(72% 0.0122 281.0)",
+          "oklch(84% 0.0071 281.0)",
+          "oklch(95% 0.0026 281.0)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Orange",
+        "canonical": "#ff712f",
+        "tonalRamp": [
+          "oklch(15% 0.0473 42.5)",
+          "oklch(26% 0.0851 42.5)",
+          "oklch(38% 0.1229 42.5)",
+          "oklch(49% 0.1607 42.5)",
+          "oklch(61% 0.1891 42.5)",
+          "oklch(72% 0.1796 42.5)",
+          "oklch(84% 0.1040 42.5)",
+          "oklch(95% 0.0378 42.5)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#ff712f",
+        "tonalRamp": [
+          "oklch(15% 0.0473 42.5)",
+          "oklch(26% 0.0851 42.5)",
+          "oklch(38% 0.1229 42.5)",
+          "oklch(49% 0.1607 42.5)",
+          "oklch(61% 0.1891 42.5)",
+          "oklch(72% 0.1796 42.5)",
+          "oklch(84% 0.1040 42.5)",
+          "oklch(95% 0.0378 42.5)"
+        ]
+      },
+      "primary-ink": {
+        "role": "neutral",
+        "displayName": "Primary Ink",
+        "canonical": "#160e09",
+        "tonalRamp": [
+          "oklch(15% 0.0043 53.4)",
+          "oklch(26% 0.0077 53.4)",
+          "oklch(38% 0.0111 53.4)",
+          "oklch(49% 0.0145 53.4)",
+          "oklch(61% 0.0170 53.4)",
+          "oklch(72% 0.0162 53.4)",
+          "oklch(84% 0.0094 53.4)",
+          "oklch(95% 0.0034 53.4)"
+        ]
+      },
+      "orange-hover": {
+        "role": "primary",
+        "displayName": "Orange Hover",
+        "canonical": "#ff864b",
+        "tonalRamp": [
+          "oklch(15% 0.0411 45.0)",
+          "oklch(26% 0.0739 45.0)",
+          "oklch(38% 0.1068 45.0)",
+          "oklch(49% 0.1396 45.0)",
+          "oklch(61% 0.1643 45.0)",
+          "oklch(72% 0.1561 45.0)",
+          "oklch(84% 0.0903 45.0)",
+          "oklch(95% 0.0329 45.0)"
+        ]
+      },
+      "light-bg": {
+        "role": "neutral",
+        "displayName": "Light Bg",
+        "canonical": "#f8f8f8",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "light-panel": {
+        "role": "neutral",
+        "displayName": "Light Panel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "light-raised": {
+        "role": "neutral",
+        "displayName": "Light Raised",
+        "canonical": "#eeeef0",
+        "tonalRamp": [
+          "oklch(15% 0.0007 286.3)",
+          "oklch(26% 0.0012 286.3)",
+          "oklch(38% 0.0017 286.3)",
+          "oklch(49% 0.0023 286.3)",
+          "oklch(61% 0.0027 286.3)",
+          "oklch(72% 0.0025 286.3)",
+          "oklch(84% 0.0015 286.3)",
+          "oklch(95% 0.0005 286.3)"
+        ]
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Light Line",
+        "canonical": "#dddfe2",
+        "tonalRamp": [
+          "oklch(15% 0.0012 258.3)",
+          "oklch(26% 0.0021 258.3)",
+          "oklch(38% 0.0030 258.3)",
+          "oklch(49% 0.0039 258.3)",
+          "oklch(61% 0.0046 258.3)",
+          "oklch(72% 0.0044 258.3)",
+          "oklch(84% 0.0025 258.3)",
+          "oklch(95% 0.0009 258.3)"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Light Ink",
+        "canonical": "#151619",
+        "tonalRamp": [
+          "oklch(15% 0.0015 271.1)",
+          "oklch(26% 0.0028 271.1)",
+          "oklch(38% 0.0040 271.1)",
+          "oklch(49% 0.0052 271.1)",
+          "oklch(61% 0.0062 271.1)",
+          "oklch(72% 0.0059 271.1)",
+          "oklch(84% 0.0034 271.1)",
+          "oklch(95% 0.0012 271.1)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted",
+        "canonical": "#5f626a",
+        "tonalRamp": [
+          "oklch(15% 0.0033 269.4)",
+          "oklch(26% 0.0060 269.4)",
+          "oklch(38% 0.0086 269.4)",
+          "oklch(49% 0.0113 269.4)",
+          "oklch(61% 0.0132 269.4)",
+          "oklch(72% 0.0126 269.4)",
+          "oklch(84% 0.0073 269.4)",
+          "oklch(95% 0.0026 269.4)"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Light Accent",
+        "canonical": "#b64000",
+        "tonalRamp": [
+          "oklch(15% 0.0410 40.9)",
+          "oklch(26% 0.0738 40.9)",
+          "oklch(38% 0.1066 40.9)",
+          "oklch(49% 0.1394 40.9)",
+          "oklch(61% 0.1640 40.9)",
+          "oklch(72% 0.1558 40.9)",
+          "oklch(84% 0.0902 40.9)",
+          "oklch(95% 0.0328 40.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Workout photograph heading"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page heading"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heading"
+      },
+      "routine": {
+        "displayName": "Routine",
+        "purpose": "Routine name"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Log entries and forms"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels"
+      },
+      "primary": {
+        "displayName": "Primary",
+        "purpose": "Main actions"
+      }
+    },
+    "shadows": [
+      {
+        "name": "photo-edge",
+        "value": "inset 0 0 0 1px #ffffff15",
+        "purpose": "Define the photograph against graphite."
+      },
+      {
+        "name": "today-ring",
+        "value": "inset 0 0 0 1.5px var(--accent)",
+        "purpose": "Show the current day."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Button presses, row lifts and dialog entry."
+      },
+      {
+        "name": "press",
+        "value": "160ms",
+        "purpose": "Button transitions."
+      },
+      {
+        "name": "reveal",
+        "value": "200ms",
+        "purpose": "Dialog entry."
+      },
+      {
+        "name": "view",
+        "value": "220ms power2.out",
+        "purpose": "View entry."
+      },
+      {
+        "name": "check-draw",
+        "value": "350ms",
+        "purpose": "Draw a completed check."
+      },
+      {
+        "name": "check-uncheck",
+        "value": "150ms",
+        "purpose": "Retract the check."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-header",
+        "value": "1100px"
+      },
+      {
+        "name": "bottom-navigation",
+        "value": "920px"
+      },
+      {
+        "name": "single-column",
+        "value": "740px"
+      },
+      {
+        "name": "narrow",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start a workout.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-btn ds-primary\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>Start workout</button></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-primary{background:var(--orange,#ff712f);color:#160e09;font-weight:680;min-height:48px;padding:0 20px}.ds-primary .ds-svg{stroke-width:2.3}.ds-primary:hover{background:#ff864b;transform:translateY(-1px)}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Text action",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Append a set.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-btn ds-text\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>Add set</button></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-text{padding:0 4px;color:var(--accent,#ff712f);gap:6px;font-size:.96rem}.ds-text .ds-svg{width:18px}.ds-text:hover{color:var(--ink,#f8f8f9)}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Add an exercise to the session.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-btn ds-outline\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>Add exercise</button></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-outline{width:100%;border:1px solid var(--line,#2c2d31)}.ds-outline:hover{background:var(--raised,#25262a)}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Icon action",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Browse previous weeks.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-btn ds-icon\" type=\"button\" aria-label=\"Previous week\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m15 18-6-6 6-6\" /></svg></button></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-icon{width:44px;color:var(--muted,#aaabb4);padding:0}.ds-icon:hover{background:var(--raised,#25262a);color:var(--ink,#f8f8f9)}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Workout name",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above an editable field.",
+      "html": "<div class=\"ds-demo\"><label class=\"ds-label\">Workout name<input class=\"ds-input\" value=\"Legs\"></label></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-label{font-size:.91rem;font-weight:500;color:var(--muted,#aaabb4)}.ds-input{box-sizing:border-box;display:block;width:100%;padding:0 12px;min-height:44px;font:400 1rem/1.45 Figtree,sans-serif;color:var(--ink,#f8f8f9);background:var(--raised,#25262a);margin-top:6px;border-radius:10px;border:1px solid var(--line,#2c2d31);caret-color:var(--accent,#ff712f)}.ds-input:hover,.ds-input:active{color:var(--ink,#f8f8f9)}.ds-input:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Mark the active destination.",
+      "html": "<div class=\"ds-demo\"><nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-btn ds-tab\" type=\"button\" aria-current=\"page\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M14.4 14.4 9.6 9.6\" />\n  <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" />\n  <path d=\"m21.5 21.5-1.4-1.4\" />\n  <path d=\"M3.9 3.9 2.5 2.5\" />\n  <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" /></svg>Workout</button><button class=\"ds-btn ds-tab\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></svg>Routines</button><button class=\"ds-btn ds-tab\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>History</button><button class=\"ds-btn ds-tab\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 16v5\" />\n  <path d=\"M16 14v7\" />\n  <path d=\"M20 10v11\" />\n  <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" />\n  <path d=\"M4 18v3\" />\n  <path d=\"M8 14v7\" /></svg>Progress</button><button class=\"ds-btn ds-tab\" type=\"button\" ><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" /></svg>Body</button></nav></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-nav{display:flex;gap:24px;height:80px;overflow:auto;border-bottom:1px solid var(--line,#2c2d31)}.ds-tab{color:var(--muted,#aaabb4);position:relative;font-size:.96rem;padding:0 4px;border-radius:0}.ds-tab .ds-svg{width:18px;height:18px}.ds-tab[aria-current]{color:var(--accent,#ff712f)}.ds-tab[aria-current]:after{content:\"\";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--orange,#ff712f);border-radius:2px}.ds-tab:hover{color:var(--ink,#f8f8f9)}.ds-tab:focus-visible{outline-offset:-2px}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Routine",
+      "kind": "card",
+      "refersTo": "routine",
+      "description": "A custom routine with a separate edit control.",
+      "html": "<div class=\"ds-demo\"><article class=\"ds-card\"><button class=\"ds-btn ds-launch\" type=\"button\" aria-label=\"Start Full body\"><span class=\"ds-muscle\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M14.4 14.4 9.6 9.6\" />\n  <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" />\n  <path d=\"m21.5 21.5-1.4-1.4\" />\n  <path d=\"M3.9 3.9 2.5 2.5\" />\n  <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" /></svg></span><span class=\"ds-details\"><strong class=\"ds-name\">Full body</strong><small class=\"ds-meta\">5 exercises</small></span><span class=\"ds-play\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><polygon points=\"6 3 20 12 6 21 6 3\" /></svg></span></button><button class=\"ds-btn ds-more\" type=\"button\" aria-label=\"Edit Full body\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <circle cx=\"19\" cy=\"12\" r=\"1\" />\n  <circle cx=\"5\" cy=\"12\" r=\"1\" /></svg></button></article></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-card{display:flex;align-items:center;gap:8px;min-height:102px;background:var(--panel,#191a1d);border:1px solid var(--line,#2c2d31);border-radius:16px;padding-right:12px;transition:transform .2s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .2s}.ds-card:hover{transform:translateY(-2px);border-color:var(--muted,#aaabb4)}.ds-launch{flex:1;min-height:102px;padding:12px 4px 12px 16px;gap:20px;text-align:left}.ds-details{flex:1}.ds-name{font-size:1.35rem;font-weight:640;line-height:1.18;letter-spacing:-.02em}.ds-meta{display:block;color:var(--muted,#aaabb4);font-size:.94rem;font-weight:400;margin-top:6px}.ds-muscle,.ds-play{display:grid;place-items:center;background:var(--raised,#25262a);flex:none}.ds-muscle{width:76px;height:76px;border-radius:10px;color:var(--accent,#ff712f)}.ds-muscle .ds-svg{width:32px;height:32px}.ds-play{width:44px;height:44px;border-radius:50%}.ds-play .ds-svg{width:17px;height:17px;fill:currentColor;margin-left:2px}.ds-launch:hover .ds-play{background:var(--orange,#ff712f);color:#151515}.ds-more{color:var(--muted,#aaabb4);width:44px;padding:0}.ds-more:hover{color:var(--ink,#f8f8f9);background:var(--raised,#25262a)}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Week strip",
+      "kind": "custom",
+      "refersTo": "week-day",
+      "description": "A check marks training and a ring marks today.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-week\"><div class=\"ds-day \">Mon<span aria-label=\"14\">14</span></div><div class=\"ds-day \">Tue<span aria-label=\"15\">15</span></div><div class=\"ds-day ds-trained\">Wed<span aria-label=\"16 trained\"><svg class=\"ds-svg\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\" /></svg></span></div><div class=\"ds-day \">Thu<span aria-label=\"17\">17</span></div><div class=\"ds-day ds-today\">Fri<span aria-label=\"18\">18</span></div><div class=\"ds-day \">Sat<span aria-label=\"19\">19</span></div><div class=\"ds-day \">Sun<span aria-label=\"20\">20</span></div></div></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-week{display:flex;justify-content:space-between;background:var(--panel,#191a1d);padding:24px 28px;border-bottom:1px solid var(--line,#2c2d31);overflow:auto;gap:4px}.ds-day{display:grid;justify-items:center;gap:12px;font-size:.875rem;font-weight:500;color:var(--muted,#aaabb4)}.ds-day span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--raised,#25262a);color:var(--ink,#f8f8f9);font-size:1rem;font-weight:560}.ds-today,.ds-today span{color:var(--accent,#ff712f)}.ds-today span{background:color-mix(in srgb,var(--accent,#ff712f) 12%,transparent);box-shadow:inset 0 0 0 1.5px var(--accent,#ff712f)}.ds-trained span{background:var(--orange,#ff712f);color:#151515}"
+    },
+    {
+      "name": "Set completion",
+      "kind": "custom",
+      "refersTo": "set-check",
+      "description": "Open and completed sets.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-btn ds-check\" type=\"button\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Complete set 1\"><svg class=\"ds-svg\" viewBox=\"0 0 10.1668 10.1668\" aria-hidden=\"true\"><path d=\"M1 5.52L3.92 9.17L9.17 1\"/></svg></button><button class=\"ds-btn ds-check\" type=\"button\" role=\"checkbox\" aria-checked=\"true\" aria-label=\"Complete set 2\"><svg class=\"ds-svg\" viewBox=\"0 0 10.1668 10.1668\" aria-hidden=\"true\"><path d=\"M1 5.52L3.92 9.17L9.17 1\"/></svg></button></div>",
+      "css": ".ds-demo{font:400 1rem/1.45 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#f8f8f9);background:var(--bg,#101113);padding:12px}.ds-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;font:inherit;font-weight:550;background:none;color:inherit;border:0;cursor:pointer;border-radius:10px;padding:0 12px;transition:background-color .16s,color .16s,transform .16s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .16s}.ds-btn:active:not(:disabled){transform:scale(.975)}.ds-btn:disabled{opacity:.45;cursor:default}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff712f);outline-offset:3px}.ds-check{position:relative;width:44px;padding:0}.ds-check:before{content:\"\";width:28px;height:28px;border:1px solid var(--muted,#aaabb4);border-radius:8px}.ds-check[aria-checked=true]:before{background:var(--orange,#ff712f);border-color:var(--orange,#ff712f)}.ds-check .ds-svg{position:absolute;color:#141414;stroke-width:1.2;width:17px}.ds-check[aria-checked=false] .ds-svg{visibility:hidden}.ds-check:hover{cursor:pointer}@media(prefers-reduced-motion:reduce){.ds-demo .ds-btn,.ds-demo .ds-card{transition:none;transform:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Training Log",
+    "overview": "A lifter can glance at a row between sets and find the exercise, the previous weight and the next open field. The numbers hold their position as time passes and the record changes. Orange marks show what the lifter has completed.\n\nThe monochrome barbell photograph gives the workout screen its texture. Smaller muscle maps carry that contrast into routine rows, where orange identifies the muscles in use. Plain graphite surfaces behind the figures keep the log easy to scan.",
+    "keyCharacteristics": [
+      "Orange checks for completed sets and training days",
+      "Tabular numerals in aligned fields and summaries",
+      "Monochrome equipment and compact anatomy illustrations",
+      "Rounded graphite panels separated by fine borders"
+    ],
+    "rules": [
+      {
+        "name": "The Training Day Rule",
+        "body": "Ring today and fill a logged day with a check. When both apply, keep the weekday label accented and show the check.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep numeric inputs at 1rem and align weight and reps across sets.",
+      "Do give the weekly strip seven evenly spaced positions, including days without workouts.",
+      "Do keep the routine launch and edit actions independently focusable."
+    ],
+    "donts": [
+      "Don't use the bright button fill for small accent text on white.",
+      "Don't replace a completed day's check with a color change alone.",
+      "Don't animate the check stroke or page entrance when reduced motion is requested."
+    ]
+  }
+}
