@@ -1,2 +1,7 @@
 node_modules/
 .build/
+
+# Local rendered video exports
+/output/
+/output*.mp4
+/output*.mov
